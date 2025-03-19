@@ -11,6 +11,7 @@ os.environ["NCCL_P2P_DISABLE"] = "0"
 os.environ["NCCL_IB_DISABLE"] = "0"
 os.environ["NCCL_SOCKET_IFNAME"] = "eth0"
 os.environ["NCCL_TOPO_DUMP_FILE"] = "/tmp/nccl_topo.xml"
+os.environ["TF_XLA_FLAGS"] = "--tf_xla_auto_jit=2"
 
 # Enable XLA (JIT compilation for TensorFlow optimizations)
 tf.config.optimizer.set_jit(True)  

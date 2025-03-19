@@ -12,17 +12,32 @@ from datasets import load_dataset
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
 
+# def load_model():
+#     """Load and compile a pre-trained model."""
+#     with open("model-bwvb.json", "r") as json_file:
+#         json_model = json_file.read()
+    
+#     model = model_from_json(json_model)  # Reconstruct model
+#     model.load_weights("model-bwvb.weights.h5")  # Load weights
+    
+#     model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+#                   loss="sparse_categorical_crossentropy",
+#                   metrics=["accuracy"])
+#     return model
+
 def load_model():
-    """Load and compile a pre-trained model."""
-    with open("model-bwvb.json", "r") as json_file:
-        json_model = json_file.read()
-    
-    model = model_from_json(json_model)  # Reconstruct model
-    model.load_weights("model-bwvb.weights.h5")  # Load weights
-    
-    model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
-                  loss="sparse_categorical_crossentropy",
-                  metrics=["accuracy"])
+    """Load and compile a pre-trained model with MirroredStrategy."""
+    strategy = tf.distribute.MirroredStrategy()
+    #print(f"Number of devices: {strategy.num_replicas_in_sync}")
+
+    with strategy.scope():
+        with open("model-bwvb.json", "r") as json_file:
+            json_model = json_file.read()
+        model = model_from_json(json_model)  # Reconstruct model
+        model.load_weights("model-bwvb.weights.h5")  # Load weights
+        model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+                      loss="sparse_categorical_crossentropy",
+                      metrics=["accuracy"])
     return model
 
 def load_and_preprocess_image(image, label):
@@ -44,6 +59,8 @@ def load_data(partition_id, num_partitions):
     train_dataset = fds["train"]
     test_dataset = fds["test"]
 
+    #print(f"Total test images before partitioning: {len(fds['test'])}")
+
     # Apply partitioning
     partitioner1 = IidPartitioner(num_partitions=num_partitions)
     partitioner2 = IidPartitioner(num_partitions=num_partitions)
@@ -53,6 +70,8 @@ def load_data(partition_id, num_partitions):
     # Load the correct partition
     partition1 = partitioner1.load_partition(partition_id)
     partition2 = partitioner2.load_partition(partition_id)
+
+    #print(f"Client {partition_id} receives {len(partition2)} test images.")
 
     # Split 80-20 train-test
     train_ds = partition1.to_tf_dataset(

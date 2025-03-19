@@ -1,0 +1,9 @@
+# Ignore Python environment folder
+flenv/
+
+# Ignore dataset directories
+audio_dataset/
+audio_dataset_download/
+dataset_flower/
+specto_dataset/
+vision_dataset_download/

@@ -19,21 +19,24 @@ class FlowerClient(NumPyClient):
 
     def fit(self, parameters, config):
         """Train the model with local data."""
-        #print("works1")
+        # print(config) # to check learning rate decay
+        #use model.compile here to use the dynamic learning rate or other configurations from config
         self.model.set_weights(parameters)
-        #print("works2")
+        
         self.model.fit(
             self.train_ds,
             epochs=self.epochs,
             verbose=self.verbose,
         )
-        #print("works3")
+        
         return self.model.get_weights(), sum(1 for _ in self.train_ds), {}
 
     def evaluate(self, parameters, config):
         """Evaluate the model on local test data."""
         self.model.set_weights(parameters)
         loss, accuracy = self.model.evaluate(self.test_ds, verbose=0)
+        # print(accuracy)
+        # print(loss)
         return loss, sum(1 for _ in self.test_ds), {"accuracy": accuracy}
 
 
