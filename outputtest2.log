@@ -1,0 +1,662 @@
+2025-03-21 10:02:31.447114: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-21 10:02:31.447176: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-21 10:02:31.447221: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-21 10:02:31.455383: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Loading project configuration... 
+Success
+2025-03-21 10:02:34.909911: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-21 10:02:34.909959: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-21 10:02:34.909995: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-21 10:02:34.917832: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-03-21 10:02:54.562645: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:06:00.0, compute capability: 7.0
+2025-03-21 10:02:54.563696: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 31141 MB memory:  -> device: 1, name: Tesla V100-SXM2-32GB, pci bus id: 0000:07:00.0, compute capability: 7.0
+2025-03-21 10:02:54.564699: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 31141 MB memory:  -> device: 2, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
+2025-03-21 10:02:54.565638: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 31141 MB memory:  -> device: 3, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0b:00.0, compute capability: 7.0
+2025-03-21 10:02:54.566557: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 31141 MB memory:  -> device: 4, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0
+2025-03-21 10:02:54.567493: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 31141 MB memory:  -> device: 5, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
+2025-03-21 10:02:54.568500: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 31141 MB memory:  -> device: 6, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
+2025-03-21 10:02:54.569434: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 31141 MB memory:  -> device: 7, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
+[36m(pid=1253648)[0m 2025-03-21 10:02:57.747193: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+[36m(pid=1253648)[0m 2025-03-21 10:02:57.747255: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+[36m(pid=1253648)[0m 2025-03-21 10:02:57.747297: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+[36m(pid=1253648)[0m 2025-03-21 10:02:57.759382: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+[36m(pid=1253648)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=20, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+2025-03-21 10:03:57.640069: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f5d38016750 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2025-03-21 10:03:57.640126: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640139: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (1): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640149: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (2): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640159: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (3): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640167: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (4): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640180: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (5): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640188: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (6): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.640197: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (7): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 10:03:57.680360: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2025-03-21 10:03:57.987293: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.026189: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.049986: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.074113: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.166126: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.167260: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.173217: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:03:58.196538: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 10:04:05.502386: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[92mINFO [0m:      initial parameters (loss, other metrics): 5.907092094421387, {'cen_accuracy': 0.0015944724436849356}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[36m(ClientAppActor pid=1253653)[0m 2025-03-21 10:04:34.880496: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 28763 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
+[36m(pid=1253650)[0m 2025-03-21 10:02:57.964073: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered[32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=1253650)[0m 2025-03-21 10:02:57.964127: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=1253650)[0m 2025-03-21 10:02:57.964168: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=1253650)[0m 2025-03-21 10:02:57.975578: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.[32m [repeated 7x across cluster][0m
+[36m(pid=1253650)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.[32m [repeated 7x across cluster][0m
+[36m(ClientAppActor pid=1253653)[0m 2025-03-21 10:04:47.876172: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f6128015640 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+[36m(ClientAppActor pid=1253653)[0m 2025-03-21 10:04:47.876270: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+[36m(ClientAppActor pid=1253654)[0m 2025-03-21 10:04:35.353100: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 28763 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1253653)[0m 2025-03-21 10:04:47.948501: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+[36m(ClientAppActor pid=1253653)[0m 2025-03-21 10:04:48.226903: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+[36m(ClientAppActor pid=1253653)[0m 2025-03-21 10:04:54.097349: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[36m(ClientAppActor pid=1253654)[0m 2025-03-21 10:04:48.414081: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xc5428c0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1253654)[0m 2025-03-21 10:04:48.414139: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1253652)[0m 2025-03-21 10:04:48.493511: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1253654)[0m 2025-03-21 10:04:48.730328: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1253653)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
+[36m(ClientAppActor pid=1253653)[0m   saving_api.save_model(
+[36m(ClientAppActor pid=1253654)[0m 2025-03-21 10:04:54.723143: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (1, 3.183966875076294, {'cen_accuracy': 0.4321020543575287}, 134.16661984473467)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 2.168297290802002, {'cen_accuracy': 0.5756045579910278}, 255.2442143931985)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 1.750593900680542, {'cen_accuracy': 0.624235987663269}, 373.6293568909168)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 1.6436635255813599, {'cen_accuracy': 0.6513420343399048}, 487.7463502958417)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 1.5565873384475708, {'cen_accuracy': 0.6659579873085022}, 601.43218395859)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (6, 1.4932125806808472, {'cen_accuracy': 0.6659579873085022}, 717.8623427003622)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (7, 1.4274539947509766, {'cen_accuracy': 0.6707414388656616}, 833.7816276922822)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (8, 1.3900372982025146, {'cen_accuracy': 0.6837629675865173}, 944.475736618042)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (9, 1.3714326620101929, {'cen_accuracy': 0.6869518756866455}, 1054.7397489249706)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (10, 1.3284318447113037, {'cen_accuracy': 0.6962530016899109}, 1166.5871039405465)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (11, 1.300516128540039, {'cen_accuracy': 0.7042253613471985}, 1281.5184684321284)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (12, 1.2705082893371582, {'cen_accuracy': 0.7063513398170471}, 1392.8405656442046)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (13, 1.2588948011398315, {'cen_accuracy': 0.7079457640647888}, 1505.611046180129)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (14, 1.2682178020477295, {'cen_accuracy': 0.7092745304107666}, 1620.8094665631652)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (15, 1.2330715656280518, {'cen_accuracy': 0.7116662263870239}, 1735.7689440622926)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (16, 1.2317394018173218, {'cen_accuracy': 0.7111347317695618}, 1851.9294342771173)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (17, 1.2080272436141968, {'cen_accuracy': 0.718044102191925}, 1966.3101346343756)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (18, 1.2015328407287598, {'cen_accuracy': 0.7159181237220764}, 2080.216214850545)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (19, 1.1854673624038696, {'cen_accuracy': 0.7201700806617737}, 2193.628565698862)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     The actor died unexpectedly before finishing this task.
+	class_name: ClientAppActor
+	actor_id: 48f693b01d5e28ad1fefda9801000000
+	pid: 1253653
+	namespace: 73f6a9e2-240a-46ad-a44c-d7780fe394eb
+	ip: 172.17.0.2
+The actor died because its node has died. Node Id: a2169123e636e61c9851885f362174ad41a6aac87993283648f92494
+	the actor's node was terminated expectedly: received SIGTERM
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     The actor died unexpectedly before finishing this task.
+	class_name: ClientAppActor
+	actor_id: 8918b07e908c83a1e1ae4b5b01000000
+	pid: 1253652
+	namespace: 73f6a9e2-240a-46ad-a44c-d7780fe394eb
+	ip: 172.17.0.2
+The actor died because its node has died. Node Id: a2169123e636e61c9851885f362174ad41a6aac87993283648f92494
+	the actor's node was terminated expectedly: received SIGTERM
+[91mERROR [0m:     The actor died unexpectedly before finishing this task.
+	class_name: ClientAppActor
+	actor_id: af521484cdbe9746d012666801000000
+	pid: 1253654
+	namespace: 73f6a9e2-240a-46ad-a44c-d7780fe394eb
+	ip: 172.17.0.2
+The actor died because its node has died. Node Id: a2169123e636e61c9851885f362174ad41a6aac87993283648f92494
+	the actor's node was terminated expectedly: received SIGTERM
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 187, in process_message
+    raise ex
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 175, in process_message
+    ) = self.pool.fetch_result_and_return_actor_to_pool(future)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 478, in fetch_result_and_return_actor_to_pool
+    _, out_mssg, updated_context = ray.get(future)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/worker.py", line 2639, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/worker.py", line 866, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died unexpectedly before finishing this task.
+	class_name: ClientAppActor
+	actor_id: af521484cdbe9746d012666801000000
+	pid: 1253654
+	namespace: 73f6a9e2-240a-46ad-a44c-d7780fe394eb
+	ip: 172.17.0.2
+The actor died because its node has died. Node Id: a2169123e636e61c9851885f362174ad41a6aac87993283648f92494
+	the actor's node was terminated expectedly: received SIGTERM
+
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 187, in process_message
+    raise ex
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 175, in process_message
+    ) = self.pool.fetch_result_and_return_actor_to_pool(future)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 478, in fetch_result_and_return_actor_to_pool
+    _, out_mssg, updated_context = ray.get(future)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/worker.py", line 2639, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/worker.py", line 866, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died unexpectedly before finishing this task.
+	class_name: ClientAppActor
+	actor_id: 48f693b01d5e28ad1fefda9801000000
+	pid: 1253653
+	namespace: 73f6a9e2-240a-46ad-a44c-d7780fe394eb
+	ip: 172.17.0.2
+The actor died because its node has died. Node Id: a2169123e636e61c9851885f362174ad41a6aac87993283648f92494
+	the actor's node was terminated expectedly: received SIGTERM
+
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 187, in process_message
+    raise ex
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 175, in process_message
+    ) = self.pool.fetch_result_and_return_actor_to_pool(future)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 478, in fetch_result_and_return_actor_to_pool
+    _, out_mssg, updated_context = ray.get(future)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/client_mode_hook.py", line 103, in wrapper
+    return func(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/worker.py", line 2639, in get
+    values, debugger_breakpoint = worker.get_objects(object_refs, timeout=timeout)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/worker.py", line 866, in get_objects
+    raise value
+ray.exceptions.ActorDiedError: The actor died unexpectedly before finishing this task.
+	class_name: ClientAppActor
+	actor_id: 8918b07e908c83a1e1ae4b5b01000000
+	pid: 1253652
+	namespace: 73f6a9e2-240a-46ad-a44c-d7780fe394eb
+	ip: 172.17.0.2
+The actor died because its node has died. Node Id: a2169123e636e61c9851885f362174ad41a6aac87993283648f92494
+	the actor's node was terminated expectedly: received SIGTERM
+
+[92mINFO [0m:      aggregate_evaluate: received 0 results and 3 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     local variable 'future' referenced before assignment
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     local variable 'future' referenced before assignment
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     local variable 'future' referenced before assignment
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 166, in process_message
+    future = self.pool.submit(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 461, in submit
+    future = actor_fn(actor, app_fn, mssg, cid, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 167, in <lambda>
+    lambda a, a_fn, mssg, cid, state: a.run.remote(a_fn, mssg, cid, state),
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 202, in remote
+    return self._remote(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/util/tracing/tracing_helper.py", line 426, in _start_span
+    return method(self, args, kwargs, *_args, **_kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 330, in _remote
+    return invocation(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 311, in invocation
+    return actor._actor_method_call(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 1463, in _actor_method_call
+    object_refs = worker.core_worker.submit_actor_task(
+  File "python/ray/_raylet.pyx", line 4250, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 4255, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 871, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 862, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 959, in ray._raylet.prepare_args_internal
+  File "python/ray/_raylet.pyx", line 3758, in ray._raylet.CoreWorker.put_serialized_object_and_increment_local_ref
+  File "python/ray/_raylet.pyx", line 3547, in ray._raylet.CoreWorker._create_put_buffer
+  File "python/ray/_raylet.pyx", line 581, in ray._raylet.check_status
+OSError: Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 186, in process_message
+    self.pool.add_actor_back_to_pool(future)
+UnboundLocalError: local variable 'future' referenced before assignment
+
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 166, in process_message
+    future = self.pool.submit(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 461, in submit
+    future = actor_fn(actor, app_fn, mssg, cid, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 167, in <lambda>
+    lambda a, a_fn, mssg, cid, state: a.run.remote(a_fn, mssg, cid, state),
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 202, in remote
+    return self._remote(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/util/tracing/tracing_helper.py", line 426, in _start_span
+    return method(self, args, kwargs, *_args, **_kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 330, in _remote
+    return invocation(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 311, in invocation
+    return actor._actor_method_call(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 1463, in _actor_method_call
+    object_refs = worker.core_worker.submit_actor_task(
+  File "python/ray/_raylet.pyx", line 4250, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 4255, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 871, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 862, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 959, in ray._raylet.prepare_args_internal
+  File "python/ray/_raylet.pyx", line 3758, in ray._raylet.CoreWorker.put_serialized_object_and_increment_local_ref
+  File "python/ray/_raylet.pyx", line 3547, in ray._raylet.CoreWorker._create_put_buffer
+  File "python/ray/_raylet.pyx", line 581, in ray._raylet.check_status
+OSError: Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 186, in process_message
+    self.pool.add_actor_back_to_pool(future)
+UnboundLocalError: local variable 'future' referenced before assignment
+
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 166, in process_message
+    future = self.pool.submit(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 461, in submit
+    future = actor_fn(actor, app_fn, mssg, cid, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 167, in <lambda>
+    lambda a, a_fn, mssg, cid, state: a.run.remote(a_fn, mssg, cid, state),
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 202, in remote
+    return self._remote(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/util/tracing/tracing_helper.py", line 426, in _start_span
+    return method(self, args, kwargs, *_args, **_kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 330, in _remote
+    return invocation(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 311, in invocation
+    return actor._actor_method_call(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 1463, in _actor_method_call
+    object_refs = worker.core_worker.submit_actor_task(
+  File "python/ray/_raylet.pyx", line 4250, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 4255, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 871, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 862, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 959, in ray._raylet.prepare_args_internal
+  File "python/ray/_raylet.pyx", line 3758, in ray._raylet.CoreWorker.put_serialized_object_and_increment_local_ref
+  File "python/ray/_raylet.pyx", line 3547, in ray._raylet.CoreWorker._create_put_buffer
+  File "python/ray/_raylet.pyx", line 581, in ray._raylet.check_status
+OSError: Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 186, in process_message
+    self.pool.add_actor_back_to_pool(future)
+UnboundLocalError: local variable 'future' referenced before assignment
+
+[92mINFO [0m:      aggregate_fit: received 0 results and 3 failures
+[92mINFO [0m:      fit progress: (20, 1.1854673624038696, {'cen_accuracy': 0.7201700806617737}, 2254.413599997759)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     local variable 'future' referenced before assignment
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     local variable 'future' referenced before assignment
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 166, in process_message
+    future = self.pool.submit(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 461, in submit
+    future = actor_fn(actor, app_fn, mssg, cid, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 167, in <lambda>
+    lambda a, a_fn, mssg, cid, state: a.run.remote(a_fn, mssg, cid, state),
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 202, in remote
+    return self._remote(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/util/tracing/tracing_helper.py", line 426, in _start_span
+    return method(self, args, kwargs, *_args, **_kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 330, in _remote
+    return invocation(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 311, in invocation
+    return actor._actor_method_call(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 1463, in _actor_method_call
+    object_refs = worker.core_worker.submit_actor_task(
+  File "python/ray/_raylet.pyx", line 4250, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 4255, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 871, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 862, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 959, in ray._raylet.prepare_args_internal
+  File "python/ray/_raylet.pyx", line 3758, in ray._raylet.CoreWorker.put_serialized_object_and_increment_local_ref
+  File "python/ray/_raylet.pyx", line 3547, in ray._raylet.CoreWorker._create_put_buffer
+  File "python/ray/_raylet.pyx", line 581, in ray._raylet.check_status
+OSError: Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 186, in process_message
+    self.pool.add_actor_back_to_pool(future)
+UnboundLocalError: local variable 'future' referenced before assignment
+
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 166, in process_message
+    future = self.pool.submit(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 461, in submit
+    future = actor_fn(actor, app_fn, mssg, cid, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 167, in <lambda>
+    lambda a, a_fn, mssg, cid, state: a.run.remote(a_fn, mssg, cid, state),
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 202, in remote
+    return self._remote(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/util/tracing/tracing_helper.py", line 426, in _start_span
+    return method(self, args, kwargs, *_args, **_kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 330, in _remote
+    return invocation(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 311, in invocation
+    return actor._actor_method_call(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 1463, in _actor_method_call
+    object_refs = worker.core_worker.submit_actor_task(
+  File "python/ray/_raylet.pyx", line 4250, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 4255, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 871, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 862, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 959, in ray._raylet.prepare_args_internal
+  File "python/ray/_raylet.pyx", line 3758, in ray._raylet.CoreWorker.put_serialized_object_and_increment_local_ref
+  File "python/ray/_raylet.pyx", line 3547, in ray._raylet.CoreWorker._create_put_buffer
+  File "python/ray/_raylet.pyx", line 581, in ray._raylet.check_status
+OSError: Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 186, in process_message
+    self.pool.add_actor_back_to_pool(future)
+UnboundLocalError: local variable 'future' referenced before assignment
+
+[91mERROR [0m:     An exception was raised when processing a message by RayBackend
+[91mERROR [0m:     local variable 'future' referenced before assignment
+[91mERROR [0m:     Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 166, in process_message
+    future = self.pool.submit(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/simulation/ray_transport/ray_actor.py", line 461, in submit
+    future = actor_fn(actor, app_fn, mssg, cid, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 167, in <lambda>
+    lambda a, a_fn, mssg, cid, state: a.run.remote(a_fn, mssg, cid, state),
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 202, in remote
+    return self._remote(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/_private/auto_init_hook.py", line 21, in auto_init_wrapper
+    return fn(*args, **kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/util/tracing/tracing_helper.py", line 426, in _start_span
+    return method(self, args, kwargs, *_args, **_kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 330, in _remote
+    return invocation(args, kwargs)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 311, in invocation
+    return actor._actor_method_call(
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/ray/actor.py", line 1463, in _actor_method_call
+    object_refs = worker.core_worker.submit_actor_task(
+  File "python/ray/_raylet.pyx", line 4250, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 4255, in ray._raylet.CoreWorker.submit_actor_task
+  File "python/ray/_raylet.pyx", line 871, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 862, in ray._raylet.prepare_args_and_increment_put_refs
+  File "python/ray/_raylet.pyx", line 959, in ray._raylet.prepare_args_internal
+  File "python/ray/_raylet.pyx", line 3758, in ray._raylet.CoreWorker.put_serialized_object_and_increment_local_ref
+  File "python/ray/_raylet.pyx", line 3547, in ray._raylet.CoreWorker._create_put_buffer
+  File "python/ray/_raylet.pyx", line 581, in ray._raylet.check_status
+OSError: Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/vce_api.py", line 112, in worker
+    out_mssg, updated_context = backend.process_message(message, context)
+  File "/workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/flwr/server/superlink/fleet/vce/backend/raybackend.py", line 186, in process_message
+    self.pool.add_actor_back_to_pool(future)
+UnboundLocalError: local variable 'future' referenced before assignment
+
+[92mINFO [0m:      aggregate_evaluate: received 0 results and 3 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 20 round(s) in 2254.85s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 2.913165728251139
+[92mINFO [0m:      		round 2: 1.777260462443034
+[92mINFO [0m:      		round 3: 1.2271459499994914
+[92mINFO [0m:      		round 4: 1.0241720875104268
+[92mINFO [0m:      		round 5: 0.8828752636909485
+[92mINFO [0m:      		round 6: 0.7938263912995657
+[92mINFO [0m:      		round 7: 0.7010621825853983
+[92mINFO [0m:      		round 8: 0.6482038895289103
+[92mINFO [0m:      		round 9: 0.6089113652706146
+[92mINFO [0m:      		round 10: 0.5388950705528259
+[92mINFO [0m:      		round 11: 0.498031884431839
+[92mINFO [0m:      		round 12: 0.4818241198857625
+[92mINFO [0m:      		round 13: 0.43475226561228436
+[92mINFO [0m:      		round 14: 0.41549961765607196
+[92mINFO [0m:      		round 15: 0.39566896359125775
+[92mINFO [0m:      		round 16: 0.37058523297309875
+[92mINFO [0m:      		round 17: 0.35018940766652423
+[92mINFO [0m:      		round 18: 0.333970566590627
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 5.907092094421387
+[92mINFO [0m:      		round 1: 3.183966875076294
+[92mINFO [0m:      		round 2: 2.168297290802002
+[92mINFO [0m:      		round 3: 1.750593900680542
+[92mINFO [0m:      		round 4: 1.6436635255813599
+[92mINFO [0m:      		round 5: 1.5565873384475708
+[92mINFO [0m:      		round 6: 1.4932125806808472
+[92mINFO [0m:      		round 7: 1.4274539947509766
+[92mINFO [0m:      		round 8: 1.3900372982025146
+[92mINFO [0m:      		round 9: 1.3714326620101929
+[92mINFO [0m:      		round 10: 1.3284318447113037
+[92mINFO [0m:      		round 11: 1.300516128540039
+[92mINFO [0m:      		round 12: 1.2705082893371582
+[92mINFO [0m:      		round 13: 1.2588948011398315
+[92mINFO [0m:      		round 14: 1.2682178020477295
+[92mINFO [0m:      		round 15: 1.2330715656280518
+[92mINFO [0m:      		round 16: 1.2317394018173218
+[92mINFO [0m:      		round 17: 1.2080272436141968
+[92mINFO [0m:      		round 18: 1.2015328407287598
+[92mINFO [0m:      		round 19: 1.1854673624038696
+[92mINFO [0m:      		round 20: 1.1854673624038696
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'loss': [(1, 0.054686748733123146),
+[92mINFO [0m:      	          (2, 0.04362887764970461),
+[92mINFO [0m:      	          (3, 0.03198161472876867),
+[92mINFO [0m:      	          (4, 0.03148906119167805),
+[92mINFO [0m:      	          (5, 0.0516794677823782),
+[92mINFO [0m:      	          (6, 0.05249487732847532),
+[92mINFO [0m:      	          (7, 0.0431996009623011),
+[92mINFO [0m:      	          (8, 0.04412770830094814),
+[92mINFO [0m:      	          (9, 0.04775743496914705),
+[92mINFO [0m:      	          (10, 0.06792320559422176),
+[92mINFO [0m:      	          (11, 0.057430148124694824),
+[92mINFO [0m:      	          (12, 0.06408699601888657),
+[92mINFO [0m:      	          (13, 0.0596839040517807),
+[92mINFO [0m:      	          (14, 0.0554530993103981),
+[92mINFO [0m:      	          (15, 0.05597419043382009),
+[92mINFO [0m:      	          (16, 0.05110543966293335),
+[92mINFO [0m:      	          (17, 0.0479026734828949),
+[92mINFO [0m:      	          (18, 0.047068808848659195),
+[92mINFO [0m:      	          (19, 0.04890398681163788)]}
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'accuracy': [(1, 0.5048590898513794),
+[92mINFO [0m:      	              (2, 0.6861030062039694),
+[92mINFO [0m:      	              (3, 0.7721088528633118),
+[92mINFO [0m:      	              (4, 0.8338192303975424),
+[92mINFO [0m:      	              (5, 0.8780369361241659),
+[92mINFO [0m:      	              (6, 0.8697764873504639),
+[92mINFO [0m:      	              (7, 0.8712341984113058),
+[92mINFO [0m:      	              (8, 0.8974732557932535),
+[92mINFO [0m:      	              (9, 0.9144800702730814),
+[92mINFO [0m:      	              (10, 0.9319727818171183),
+[92mINFO [0m:      	              (11, 0.9353741407394409),
+[92mINFO [0m:      	              (12, 0.9358600378036499),
+[92mINFO [0m:      	              (13, 0.9460641344388326),
+[92mINFO [0m:      	              (14, 0.9489795962969462),
+[92mINFO [0m:      	              (15, 0.950437327226003),
+[92mINFO [0m:      	              (16, 0.9543246030807495),
+[92mINFO [0m:      	              (17, 0.9552964170773824),
+[92mINFO [0m:      	              (18, 0.9611273010571798)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'cen_accuracy': [(0, 0.0015944724436849356),
+[92mINFO [0m:      	                  (1, 0.4321020543575287),
+[92mINFO [0m:      	                  (2, 0.5756045579910278),
+[92mINFO [0m:      	                  (3, 0.624235987663269),
+[92mINFO [0m:      	                  (4, 0.6513420343399048),
+[92mINFO [0m:      	                  (5, 0.6659579873085022),
+[92mINFO [0m:      	                  (6, 0.6659579873085022),
+[92mINFO [0m:      	                  (7, 0.6707414388656616),
+[92mINFO [0m:      	                  (8, 0.6837629675865173),
+[92mINFO [0m:      	                  (9, 0.6869518756866455),
+[92mINFO [0m:      	                  (10, 0.6962530016899109),
+[92mINFO [0m:      	                  (11, 0.7042253613471985),
+[92mINFO [0m:      	                  (12, 0.7063513398170471),
+[92mINFO [0m:      	                  (13, 0.7079457640647888),
+[92mINFO [0m:      	                  (14, 0.7092745304107666),
+[92mINFO [0m:      	                  (15, 0.7116662263870239),
+[92mINFO [0m:      	                  (16, 0.7111347317695618),
+[92mINFO [0m:      	                  (17, 0.718044102191925),
+[92mINFO [0m:      	                  (18, 0.7159181237220764),
+[92mINFO [0m:      	                  (19, 0.7201700806617737),
+[92mINFO [0m:      	                  (20, 0.7201700806617737)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=1253654)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1253654)[0m   saving_api.save_model([32m [repeated 2x across cluster][0m

@@ -1,0 +1,286 @@
+2025-03-20 11:07:07.464102: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-20 11:07:07.464175: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-20 11:07:07.464226: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-20 11:07:07.472308: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Loading project configuration... 
+Success
+2025-03-20 11:07:10.895915: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-20 11:07:10.895960: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-20 11:07:10.896001: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-20 11:07:10.904596: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-03-20 11:07:30.089916: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:06:00.0, compute capability: 7.0
+2025-03-20 11:07:30.090951: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 31141 MB memory:  -> device: 1, name: Tesla V100-SXM2-32GB, pci bus id: 0000:07:00.0, compute capability: 7.0
+2025-03-20 11:07:30.091961: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 31141 MB memory:  -> device: 2, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
+2025-03-20 11:07:30.092876: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 31141 MB memory:  -> device: 3, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0b:00.0, compute capability: 7.0
+2025-03-20 11:07:30.093797: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 31141 MB memory:  -> device: 4, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0
+2025-03-20 11:07:30.094719: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 31141 MB memory:  -> device: 5, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
+2025-03-20 11:07:30.095679: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 31141 MB memory:  -> device: 6, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
+2025-03-20 11:07:30.096623: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 31141 MB memory:  -> device: 7, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=20, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+2025-03-20 11:08:33.459947: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f494c004ab0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2025-03-20 11:08:33.460016: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460039: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (1): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460051: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (2): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460060: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (3): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460071: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (4): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460082: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (5): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460091: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (6): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.460101: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (7): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-20 11:08:33.541401: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2025-03-20 11:08:33.837686: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:33.882287: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:33.883581: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:33.933297: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:33.970562: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:34.028369: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:34.031428: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:34.053831: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-20 11:08:41.158840: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[92mINFO [0m:      initial parameters (loss, other metrics): 6.277120590209961, {'cen_accuracy': 0.0013287271140143275}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[93mWARNING [0m:   No fit_metrics_aggregation_fn provided
+[92mINFO [0m:      fit progress: (1, 2.9474968910217285, {'cen_accuracy': 0.39569491147994995}, 437.0803396999836)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 1.8323476314544678, {'cen_accuracy': 0.5758703351020813}, 867.6182185485959)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 1.4696197509765625, {'cen_accuracy': 0.648684561252594}, 1283.3402368500829)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 1.4784765243530273, {'cen_accuracy': 0.6622375845909119}, 1712.3748668581247)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 1.5398379564285278, {'cen_accuracy': 0.6526707410812378}, 2132.4292362630367)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (6, 1.514115571975708, {'cen_accuracy': 0.6832314729690552}, 2554.792243435979)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (7, 1.5047374963760376, {'cen_accuracy': 0.7052883505821228}, 2986.3183725997806)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (8, 1.605645775794983, {'cen_accuracy': 0.696784496307373}, 3416.025374904275)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (9, 1.59322190284729, {'cen_accuracy': 0.68137127161026}, 3851.1328456178308)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (10, 1.6249504089355469, {'cen_accuracy': 0.6842944622039795}, 4267.640176162124)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (11, 1.7542884349822998, {'cen_accuracy': 0.6718044281005859}, 4685.293820925057)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (12, 1.759731411933899, {'cen_accuracy': 0.6691469550132751}, 5103.593880861998)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (13, 1.6375867128372192, {'cen_accuracy': 0.6837629675865173}, 5527.3574277460575)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (14, 1.8067742586135864, {'cen_accuracy': 0.6563912034034729}, 5946.50042822212)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (15, 1.572717308998108, {'cen_accuracy': 0.6866861581802368}, 6366.180924445391)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (16, 1.7742067575454712, {'cen_accuracy': 0.6816369891166687}, 6789.054671660066)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (17, 1.6328316926956177, {'cen_accuracy': 0.7042253613471985}, 7206.77731410414)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (18, 1.7540034055709839, {'cen_accuracy': 0.6848259568214417}, 7631.246234335005)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (19, 1.7873260974884033, {'cen_accuracy': 0.6643635630607605}, 8055.297784283757)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_fit: received 3 results and 0 failures
+[92mINFO [0m:      fit progress: (20, 1.8001737594604492, {'cen_accuracy': 0.6526707410812378}, 8479.712572723627)
+[92mINFO [0m:      configure_evaluate: strategy sampled 3 clients (out of 3)
+[92mINFO [0m:      aggregate_evaluate: received 3 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 20 round(s) in 8503.55s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 2.447028160095215
+[92mINFO [0m:      		round 2: 1.1844874620437622
+[92mINFO [0m:      		round 3: 0.5868868827819824
+[92mINFO [0m:      		round 4: 0.5215557416280111
+[92mINFO [0m:      		round 5: 0.4531236489613851
+[92mINFO [0m:      		round 6: 0.3888905197381973
+[92mINFO [0m:      		round 7: 0.3052286008993785
+[92mINFO [0m:      		round 8: 0.295330415169398
+[92mINFO [0m:      		round 9: 0.2979591389497121
+[92mINFO [0m:      		round 10: 0.31099029382069904
+[92mINFO [0m:      		round 11: 0.3316756784915924
+[92mINFO [0m:      		round 12: 0.38804276535908383
+[92mINFO [0m:      		round 13: 0.2592120369275411
+[92mINFO [0m:      		round 14: 0.3772846261660258
+[92mINFO [0m:      		round 15: 0.20830695579449335
+[92mINFO [0m:      		round 16: 0.29963581760724384
+[92mINFO [0m:      		round 17: 0.21665080388387045
+[92mINFO [0m:      		round 18: 0.22071094065904617
+[92mINFO [0m:      		round 19: 0.23468683660030365
+[92mINFO [0m:      		round 20: 0.31640839700897533
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 6.277120590209961
+[92mINFO [0m:      		round 1: 2.9474968910217285
+[92mINFO [0m:      		round 2: 1.8323476314544678
+[92mINFO [0m:      		round 3: 1.4696197509765625
+[92mINFO [0m:      		round 4: 1.4784765243530273
+[92mINFO [0m:      		round 5: 1.5398379564285278
+[92mINFO [0m:      		round 6: 1.514115571975708
+[92mINFO [0m:      		round 7: 1.5047374963760376
+[92mINFO [0m:      		round 8: 1.605645775794983
+[92mINFO [0m:      		round 9: 1.59322190284729
+[92mINFO [0m:      		round 10: 1.6249504089355469
+[92mINFO [0m:      		round 11: 1.7542884349822998
+[92mINFO [0m:      		round 12: 1.759731411933899
+[92mINFO [0m:      		round 13: 1.6375867128372192
+[92mINFO [0m:      		round 14: 1.8067742586135864
+[92mINFO [0m:      		round 15: 1.572717308998108
+[92mINFO [0m:      		round 16: 1.7742067575454712
+[92mINFO [0m:      		round 17: 1.6328316926956177
+[92mINFO [0m:      		round 18: 1.7540034055709839
+[92mINFO [0m:      		round 19: 1.7873260974884033
+[92mINFO [0m:      		round 20: 1.8001737594604492
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'accuracy': [(1, 0.4834791123867035),
+[92mINFO [0m:      	              (2, 0.6778425574302673),
+[92mINFO [0m:      	              (3, 0.8357628782590231),
+[92mINFO [0m:      	              (4, 0.8328474164009094),
+[92mINFO [0m:      	              (5, 0.8610301415125529),
+[92mINFO [0m:      	              (6, 0.8882410128911337),
+[92mINFO [0m:      	              (7, 0.9037900765736898),
+[92mINFO [0m:      	              (8, 0.9115646282831827),
+[92mINFO [0m:      	              (9, 0.8999028205871582),
+[92mINFO [0m:      	              (10, 0.894071896870931),
+[92mINFO [0m:      	              (11, 0.8921282688776652),
+[92mINFO [0m:      	              (12, 0.8760932882626852),
+[92mINFO [0m:      	              (13, 0.9105928142865499),
+[92mINFO [0m:      	              (14, 0.8824101289113363),
+[92mINFO [0m:      	              (15, 0.9271137118339539),
+[92mINFO [0m:      	              (16, 0.9164237181345621),
+[92mINFO [0m:      	              (17, 0.9310009678204855),
+[92mINFO [0m:      	              (18, 0.9310009678204855),
+[92mINFO [0m:      	              (19, 0.9198250571886698),
+[92mINFO [0m:      	              (20, 0.9067055583000183)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'cen_accuracy': [(0, 0.0013287271140143275),
+[92mINFO [0m:      	                  (1, 0.39569491147994995),
+[92mINFO [0m:      	                  (2, 0.5758703351020813),
+[92mINFO [0m:      	                  (3, 0.648684561252594),
+[92mINFO [0m:      	                  (4, 0.6622375845909119),
+[92mINFO [0m:      	                  (5, 0.6526707410812378),
+[92mINFO [0m:      	                  (6, 0.6832314729690552),
+[92mINFO [0m:      	                  (7, 0.7052883505821228),
+[92mINFO [0m:      	                  (8, 0.696784496307373),
+[92mINFO [0m:      	                  (9, 0.68137127161026),
+[92mINFO [0m:      	                  (10, 0.6842944622039795),
+[92mINFO [0m:      	                  (11, 0.6718044281005859),
+[92mINFO [0m:      	                  (12, 0.6691469550132751),
+[92mINFO [0m:      	                  (13, 0.6837629675865173),
+[92mINFO [0m:      	                  (14, 0.6563912034034729),
+[92mINFO [0m:      	                  (15, 0.6866861581802368),
+[92mINFO [0m:      	                  (16, 0.6816369891166687),
+[92mINFO [0m:      	                  (17, 0.7042253613471985),
+[92mINFO [0m:      	                  (18, 0.6848259568214417),
+[92mINFO [0m:      	                  (19, 0.6643635630607605),
+[92mINFO [0m:      	                  (20, 0.6526707410812378)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=2429535)[0m b47ded5a55e2:2429535:2435382 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth0
+[36m(ClientAppActor pid=2429535)[0m b47ded5a55e2:2429535:2435382 [0] NCCL INFO Bootstrap : Using eth0:172.17.0.2<0>
+[36m(ClientAppActor pid=2429535)[0m b47ded5a55e2:2429535:2435382 [0] NCCL INFO NET/Plugin : No plugin found (libnccl-net.so), using internal implementation
+[36m(ClientAppActor pid=2429535)[0m b47ded5a55e2:2429535:2435384 [0] NCCL INFO cudaDriverVersion 12030
+[36m(ClientAppActor pid=2429535)[0m NCCL version 2.13.4+cudaCUDA_MAJOR.CUDA_MINOR
+[36m(ClientAppActor pid=2429533)[0m b47ded5a55e2:2429533:2435488 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to eth0[32m [repeated 2x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(ClientAppActor pid=2429533)[0m b47ded5a55e2:2429533:2435488 [0] NCCL INFO Bootstrap : Using eth0:172.17.0.2<0>[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=2429533)[0m b47ded5a55e2:2429533:2435488 [0] NCCL INFO NET/Plugin : No plugin found (libnccl-net.so), using internal implementation[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=2429533)[0m b47ded5a55e2:2429533:2435732 [0] NCCL INFO cudaDriverVersion 12030[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=2429533)[0m NCCL version 2.13.4+cudaCUDA_MAJOR.CUDA_MINOR[32m [repeated 2x across cluster][0m

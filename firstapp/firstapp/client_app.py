@@ -2,8 +2,6 @@
 
 from flwr.client import NumPyClient, ClientApp
 from flwr.common import Context
-import tensorflow as tf
-
 from firstapp.task import load_data, load_model
 
 
@@ -24,6 +22,7 @@ class FlowerClient(NumPyClient):
         #print("Weights set, beginning training")
         self.model.fit(
             self.train_ds,  # Use tf.data.Dataset
+            validation_data=self.test_ds,
             epochs=self.epochs,
             verbose=self.verbose,
         )

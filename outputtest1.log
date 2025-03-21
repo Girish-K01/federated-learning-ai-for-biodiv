@@ -1,0 +1,262 @@
+2025-03-21 09:09:39.833519: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-21 09:09:39.833581: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-21 09:09:39.833613: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-21 09:09:39.841406: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Loading project configuration... 
+Success
+2025-03-21 09:09:43.323699: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-21 09:09:43.323750: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-21 09:09:43.323805: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-21 09:09:43.332397: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+2025-03-21 09:10:03.357215: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 28565 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:06:00.0, compute capability: 7.0
+2025-03-21 09:10:03.358354: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 28613 MB memory:  -> device: 1, name: Tesla V100-SXM2-32GB, pci bus id: 0000:07:00.0, compute capability: 7.0
+2025-03-21 09:10:03.359291: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 28613 MB memory:  -> device: 2, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
+2025-03-21 09:10:03.360324: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 28613 MB memory:  -> device: 3, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0b:00.0, compute capability: 7.0
+2025-03-21 09:10:03.361279: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 28613 MB memory:  -> device: 4, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0
+2025-03-21 09:10:03.362264: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 28613 MB memory:  -> device: 5, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
+2025-03-21 09:10:03.363215: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 28613 MB memory:  -> device: 6, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
+2025-03-21 09:10:03.364213: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 28613 MB memory:  -> device: 7, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
+[36m(pid=876697)[0m 2025-03-21 09:10:06.630288: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+[36m(pid=876697)[0m 2025-03-21 09:10:06.630398: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+[36m(pid=876697)[0m 2025-03-21 09:10:06.630447: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+[36m(pid=876697)[0m 2025-03-21 09:10:06.642848: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+[36m(pid=876697)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=15, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+2025-03-21 09:10:55.357950: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f70ec0051c0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2025-03-21 09:10:55.358020: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358031: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (1): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358052: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (2): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358062: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (3): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358076: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (4): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358102: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (5): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358110: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (6): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.358133: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (7): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-21 09:10:55.459487: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2025-03-21 09:10:55.764597: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.786781: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.808430: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.840782: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.903622: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.904921: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.916523: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:10:55.953422: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-21 09:11:03.092851: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[92mINFO [0m:      initial parameters (loss, other metrics): 5.910544395446777, {'cen_accuracy': 0.002657454228028655}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[36m(ClientAppActor pid=876703)[0m 2025-03-21 09:11:31.296973: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 27771 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
+[36m(pid=876700)[0m 2025-03-21 09:10:06.746787: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered[32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=876700)[0m 2025-03-21 09:10:06.746839: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=876700)[0m 2025-03-21 09:10:06.746879: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=876700)[0m 2025-03-21 09:10:06.758464: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.[32m [repeated 7x across cluster][0m
+[36m(pid=876700)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.[32m [repeated 7x across cluster][0m
+[36m(ClientAppActor pid=876703)[0m 2025-03-21 09:11:41.779419: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f85740031e0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+[36m(ClientAppActor pid=876703)[0m 2025-03-21 09:11:41.779478: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+[36m(ClientAppActor pid=876700)[0m 2025-03-21 09:11:33.104543: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 27771 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=876701)[0m 2025-03-21 09:11:41.903005: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+[36m(ClientAppActor pid=876701)[0m 2025-03-21 09:11:42.134860: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+[36m(ClientAppActor pid=876703)[0m 2025-03-21 09:11:46.181848: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[36m(ClientAppActor pid=876702)[0m 2025-03-21 09:11:44.421902: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f0c840020e0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=876702)[0m 2025-03-21 09:11:44.421996: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=876702)[0m 2025-03-21 09:11:44.475815: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=876702)[0m 2025-03-21 09:11:44.735530: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=876703)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
+[36m(ClientAppActor pid=876703)[0m   saving_api.save_model(
+[36m(ClientAppActor pid=876700)[0m 2025-03-21 09:11:49.243069: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (1, 4.627057075500488, {'cen_accuracy': 0.09593409299850464}, 110.00871659815311)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 3.789564609527588, {'cen_accuracy': 0.16688811779022217}, 206.3270941004157)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 3.357628107070923, {'cen_accuracy': 0.17539197206497192}, 303.7608367353678)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 3.1100049018859863, {'cen_accuracy': 0.20409247279167175}, 397.94759749621153)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 2.920978546142578, {'cen_accuracy': 0.2498006969690323}, 492.64676943421364)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (6, 2.7665932178497314, {'cen_accuracy': 0.2920542061328888}, 590.0609872490168)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (7, 2.6553056240081787, {'cen_accuracy': 0.3186287581920624}, 683.4307764470577)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (8, 2.540668249130249, {'cen_accuracy': 0.3646027147769928}, 777.9968592822552)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (9, 2.4831032752990723, {'cen_accuracy': 0.37842148542404175}, 872.855586104095)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (10, 2.398772716522217, {'cen_accuracy': 0.4148285984992981}, 968.5154835358262)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (11, 2.3524277210235596, {'cen_accuracy': 0.4307733178138733}, 1064.233330897987)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (12, 2.3270246982574463, {'cen_accuracy': 0.43157055974006653}, 1160.6339913010597)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (13, 2.303159713745117, {'cen_accuracy': 0.4395429193973541}, 1257.1571054682136)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (14, 2.282891273498535, {'cen_accuracy': 0.4453893303871155}, 1353.6706725731492)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (15, 2.273122549057007, {'cen_accuracy': 0.4427318572998047}, 1451.3318461477757)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 15 round(s) in 1463.92s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 4.601830387115479
+[92mINFO [0m:      		round 2: 3.700361204147339
+[92mINFO [0m:      		round 3: 3.2428393363952637
+[92mINFO [0m:      		round 4: 2.9486396312713623
+[92mINFO [0m:      		round 5: 2.749516487121582
+[92mINFO [0m:      		round 6: 2.617265248298645
+[92mINFO [0m:      		round 7: 2.4558857917785644
+[92mINFO [0m:      		round 8: 2.272293210029602
+[92mINFO [0m:      		round 9: 2.2661340951919557
+[92mINFO [0m:      		round 10: 2.1379502058029174
+[92mINFO [0m:      		round 11: 2.0728915214538572
+[92mINFO [0m:      		round 12: 2.036200213432312
+[92mINFO [0m:      		round 13: 2.0280216217041014
+[92mINFO [0m:      		round 14: 1.9290652751922608
+[92mINFO [0m:      		round 15: 1.9057300329208373
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 5.910544395446777
+[92mINFO [0m:      		round 1: 4.627057075500488
+[92mINFO [0m:      		round 2: 3.789564609527588
+[92mINFO [0m:      		round 3: 3.357628107070923
+[92mINFO [0m:      		round 4: 3.1100049018859863
+[92mINFO [0m:      		round 5: 2.920978546142578
+[92mINFO [0m:      		round 6: 2.7665932178497314
+[92mINFO [0m:      		round 7: 2.6553056240081787
+[92mINFO [0m:      		round 8: 2.540668249130249
+[92mINFO [0m:      		round 9: 2.4831032752990723
+[92mINFO [0m:      		round 10: 2.398772716522217
+[92mINFO [0m:      		round 11: 2.3524277210235596
+[92mINFO [0m:      		round 12: 2.3270246982574463
+[92mINFO [0m:      		round 13: 2.303159713745117
+[92mINFO [0m:      		round 14: 2.282891273498535
+[92mINFO [0m:      		round 15: 2.273122549057007
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'loss': [(1, 0.9400064706802368),
+[92mINFO [0m:      	          (2, 0.83017897605896),
+[92mINFO [0m:      	          (3, 0.7567997455596924),
+[92mINFO [0m:      	          (4, 0.6978408634662628),
+[92mINFO [0m:      	          (5, 0.8722119688987732),
+[92mINFO [0m:      	          (6, 0.826359748840332),
+[92mINFO [0m:      	          (7, 0.8138326287269593),
+[92mINFO [0m:      	          (8, 0.7835783958435059),
+[92mINFO [0m:      	          (9, 0.763248348236084),
+[92mINFO [0m:      	          (10, 0.903570544719696),
+[92mINFO [0m:      	          (11, 0.8741823434829712),
+[92mINFO [0m:      	          (12, 0.8722118377685547),
+[92mINFO [0m:      	          (13, 0.8584984183311463),
+[92mINFO [0m:      	          (14, 0.8497694253921508),
+[92mINFO [0m:      	          (15, 0.829010272026062)]}
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'accuracy': [(1, 0.09812911748886108),
+[92mINFO [0m:      	              (2, 0.16035008132457734),
+[92mINFO [0m:      	              (3, 0.1822041913866997),
+[92mINFO [0m:      	              (4, 0.2001759812235832),
+[92mINFO [0m:      	              (5, 0.2579819530248642),
+[92mINFO [0m:      	              (6, 0.2929629385471344),
+[92mINFO [0m:      	              (7, 0.3497755914926529),
+[92mINFO [0m:      	              (8, 0.39833934903144835),
+[92mINFO [0m:      	              (9, 0.398325178027153),
+[92mINFO [0m:      	              (10, 0.4498181164264679),
+[92mINFO [0m:      	              (11, 0.48281483054161073),
+[92mINFO [0m:      	              (12, 0.48328726887702944),
+[92mINFO [0m:      	              (13, 0.49103891253471377),
+[92mINFO [0m:      	              (14, 0.516771799325943),
+[92mINFO [0m:      	              (15, 0.5405440151691436)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'cen_accuracy': [(0, 0.002657454228028655),
+[92mINFO [0m:      	                  (1, 0.09593409299850464),
+[92mINFO [0m:      	                  (2, 0.16688811779022217),
+[92mINFO [0m:      	                  (3, 0.17539197206497192),
+[92mINFO [0m:      	                  (4, 0.20409247279167175),
+[92mINFO [0m:      	                  (5, 0.2498006969690323),
+[92mINFO [0m:      	                  (6, 0.2920542061328888),
+[92mINFO [0m:      	                  (7, 0.3186287581920624),
+[92mINFO [0m:      	                  (8, 0.3646027147769928),
+[92mINFO [0m:      	                  (9, 0.37842148542404175),
+[92mINFO [0m:      	                  (10, 0.4148285984992981),
+[92mINFO [0m:      	                  (11, 0.4307733178138733),
+[92mINFO [0m:      	                  (12, 0.43157055974006653),
+[92mINFO [0m:      	                  (13, 0.4395429193973541),
+[92mINFO [0m:      	                  (14, 0.4453893303871155),
+[92mINFO [0m:      	                  (15, 0.4427318572998047)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=876702)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=876702)[0m   saving_api.save_model([32m [repeated 4x across cluster][0m
