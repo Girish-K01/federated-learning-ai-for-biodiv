@@ -26,7 +26,7 @@ def on_fit_config(server_round: int) -> Metrics:
     # Tiered decay: use base_lr for early rounds, then half, then quarter
     if server_round < 10:
         lr = 0.001
-    elif server_round < 15:
+    elif server_round < 20:
         lr = 0.0005
     else:
         lr = 0.00025
@@ -62,11 +62,13 @@ def server_fn(context: Context):
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
     # Load test data for evaluation
-    test_data = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower_final")["test"]
-    test_ds = test_data.to_tf_dataset(
+    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower_final")
+    test_data = all_data_v["test"]
+    test_ds_v = test_data.to_tf_dataset(
         columns="image", label_cols="label", batch_size=32, shuffle=True  # Use same batch size as training if possible
     )
-    test_ds = test_ds.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+    test_ds_v = test_ds_v.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+    test_ds_v = test_ds_v.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 
     # Define federated strategy with updated functions
     strategy = FedAvg(
@@ -77,7 +79,7 @@ def server_fn(context: Context):
         evaluate_metrics_aggregation_fn=weighted_average,
         on_fit_config_fn=on_fit_config,               # Activate learning rate decay per round
         fit_metrics_aggregation_fn=fit_metrics_aggregation_fn,  # Activate fit metrics aggregation
-        evaluate_fn=get_evaluate_fn(test_ds),
+        evaluate_fn=get_evaluate_fn(test_ds_v),
     )
     config = ServerConfig(num_rounds=num_rounds)
     return ServerAppComponents(strategy=strategy, config=config)

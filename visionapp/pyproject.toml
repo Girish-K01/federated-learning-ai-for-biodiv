@@ -24,7 +24,7 @@ serverapp = "visionapp.server_app:app"
 clientapp = "visionapp.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 20
+num-server-rounds = 30
 local-epochs = 15
 batch-size = 32
 verbose = false
