@@ -24,11 +24,11 @@ class FlowerClient(NumPyClient):
         # Set current model parameters
         self.model.set_weights(parameters)
 
-        # self.model.compile(
-        #     optimizer=tf.keras.optimizers.Adam(learning_rate=config["lr"]),
-        #     loss="sparse_categorical_crossentropy",
-        #     metrics=["accuracy"]
-        # )
+        self.model.compile(
+            optimizer=tf.keras.optimizers.Adam(learning_rate=config["lr"]),
+            loss="sparse_categorical_crossentropy",
+            metrics=["accuracy"]
+        )
 
         # Retrieve client id from config if available
         client_id = self.pid

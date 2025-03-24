@@ -28,10 +28,10 @@ def load_model():
     # print(f"Number of devices: {strategy.num_replicas_in_sync}")
 
     with strategy.scope():
-        with open("model-bwvbo.json", "r") as json_file:
+        with open("model-bwvbs.json", "r") as json_file:
             json_model = json_file.read()
         model = model_from_json(json_model)  # Reconstruct model
-        model.load_weights("model-bwvbo.weights.h5")  # Load weights
+        model.load_weights("model-bwvbs.weights.h5")  # Load weights
         model.compile(
             optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
             loss="sparse_categorical_crossentropy",
@@ -48,7 +48,7 @@ def load_and_preprocess_image(image, label):
     return image, label
 
 # Load the federated dataset once, globally
-fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower")
+fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower_final")
 
 def load_data(partition_id, num_partitions):
     """Load partitioned dataset for federated learning."""
@@ -68,10 +68,10 @@ def load_data(partition_id, num_partitions):
     
     # Create TF datasets with the updated batch size (64) and enable caching and prefetching
     train_ds = partition_split["train"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=64, shuffle=True
+        columns="image", label_cols="label", batch_size=32, shuffle=True
     )
     test_ds = partition_split["test"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=64, shuffle=True
+        columns="image", label_cols="label", batch_size=32, shuffle=True
     )
 
     # Map the preprocessing function, then cache and prefetch for better performance

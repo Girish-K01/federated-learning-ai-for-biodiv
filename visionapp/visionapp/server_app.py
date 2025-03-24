@@ -3,7 +3,7 @@
 from typing import List, Tuple
 from flwr.common import Context, ndarrays_to_parameters, Metrics
 from flwr.server import ServerApp, ServerAppComponents, ServerConfig
-from flwr.server.strategy import FedAvg
+from flwr.server.strategy import FedAvg, FedProx
 from datasets import load_dataset
 import tensorflow as tf
 from visionapp.task import load_model, load_and_preprocess_image
@@ -23,13 +23,13 @@ def get_evaluate_fn(test_ds):
 def on_fit_config(server_round: int) -> Metrics:
     """Adjusts learning rate based on current round with tiered decay."""
     lr = 0.001
-    # # Tiered decay: use base_lr for early rounds, then half, then quarter
-    # if server_round < 5:
-    #     lr = base_lr
-    # elif server_round < 10:
-    #     lr = 0.0005
-    # else:
-    #     lr = 0.00025
+    # Tiered decay: use base_lr for early rounds, then half, then quarter
+    if server_round < 10:
+        lr = 0.001
+    elif server_round < 15:
+        lr = 0.0005
+    else:
+        lr = 0.00025
     return {"lr": lr, "sr": server_round}
 
 def weighted_average(metrics: List[Tuple[int, Metrics]]) -> Metrics:
@@ -62,9 +62,9 @@ def server_fn(context: Context):
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
     # Load test data for evaluation
-    test_data = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower")["test"]
+    test_data = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower_final")["test"]
     test_ds = test_data.to_tf_dataset(
-        columns="image", label_cols="label", batch_size=64, shuffle=True  # Use same batch size as training if possible
+        columns="image", label_cols="label", batch_size=32, shuffle=True  # Use same batch size as training if possible
     )
     test_ds = test_ds.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
 
