@@ -10,3 +10,6 @@ vision_dataset_download/
 runtime_model_saves/
 dataset_flower_final/
 runtime_model_saves_audio/
+runtime_model_saves_new/
+spectrogram_dataset/
+vision_dataset_new/

@@ -10,8 +10,9 @@ import os
 # Define Flower Client and client_fn
 class FlowerClient(NumPyClient):
     def __init__(
-        self, model, train_ds, test_ds, epochs, verbose, pid
+        self, model, train_ds, test_ds, epochs, verbose, pid, context
     ):
+        self.client_state = context
         self.model = model
         self.train_ds = train_ds
         self.test_ds = test_ds
@@ -89,6 +90,11 @@ class FlowerClient(NumPyClient):
     def evaluate(self, parameters, config):
         """Evaluate the model on local test data."""
         self.model.set_weights(parameters)
+        self.model.compile(
+            optimizer=tf.keras.optimizers.Adam(learning_rate=config["lr"]),
+            loss="sparse_categorical_crossentropy",
+            metrics=["accuracy"]
+        )
         loss, accuracy = self.model.evaluate(self.test_ds, verbose=0)
         return loss, sum(1 for _ in self.test_ds), {"accuracy": accuracy}
 
@@ -107,7 +113,7 @@ def client_fn(context: Context):
 
     # Return Client instance
     return FlowerClient(
-        net, train_ds, test_ds, epochs, verbose, partition_id
+        net, train_ds, test_ds, epochs, verbose, partition_id, context
     ).to_client()
 
 

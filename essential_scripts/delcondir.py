@@ -16,4 +16,5 @@ def clear_directory(directory_path):
 
 # Usage
 clear_directory("./runtime_model_saves")
-clear_directory("./runtime_model_saves_audio")
+clear_directory("./runtime_model_saves_new")
+#clear_directory("./runtime_model_saves_audio")

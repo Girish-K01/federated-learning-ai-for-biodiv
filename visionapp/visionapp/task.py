@@ -28,10 +28,10 @@ def load_model():
     # print(f"Number of devices: {strategy.num_replicas_in_sync}")
 
     with strategy.scope():
-        with open("model-bwvbs.json", "r") as json_file:
+        with open("model-bwvbl.json", "r") as json_file:
             json_model = json_file.read()
         model = model_from_json(json_model)  # Reconstruct model
-        model.load_weights("model-bwvbs.weights.h5")  # Load weights
+        model.load_weights("model-bwvbl.weights.h5")  # Load weights
         model.compile(
             optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
             loss="sparse_categorical_crossentropy",
@@ -64,14 +64,14 @@ def load_data(partition_id, num_partitions):
     partition = partitioner.load_partition(partition_id)
 
     # Split 80-20 train-test
-    partition_split = partition.train_test_split(test_size=0.2)
+    partition_split = partition.train_test_split(test_size=0.3, stratify_by_column="label") #change to 0.3 and see
     
     # Create TF datasets with the updated batch size (64) and enable caching and prefetching
     train_ds = partition_split["train"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=32, shuffle=True
+        columns="image", label_cols="label", batch_size=64, shuffle=True
     )
     test_ds = partition_split["test"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=32, shuffle=True
+        columns="image", label_cols="label", batch_size=64, shuffle=True
     )
 
     # Map the preprocessing function, then cache and prefetch for better performance
