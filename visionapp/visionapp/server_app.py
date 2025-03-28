@@ -70,26 +70,16 @@ def fit_metrics_aggregation_fn(metrics: List[Tuple[int, Metrics]]) -> Metrics:
     For example, here we compute the weighted average training loss.
     Clients are expected to return a metric "loss" in their fit metrics.
     """
-    # total_loss = 0.0
-    # total_examples = 0
-    # for num_examples, m in metrics:
-    #     # Assume each client returns a "loss" key in its metrics dictionary
-    #     client_loss = m.get("loss", 0.0)
-    #     total_loss += num_examples * client_loss
-    #     total_examples += num_examples
-    # aggregated_loss = total_loss / total_examples if total_examples > 0 else None
-    # return {"loss": aggregated_loss}
-    alpha = 0.1  # Smoothing factor (try 0.1 - 0.3)
-    prev_loss = None
-
+    total_loss = 0.0
+    total_examples = 0
     for num_examples, m in metrics:
+        # Assume each client returns a "loss" key in its metrics dictionary
         client_loss = m.get("loss", 0.0)
-        if prev_loss is None:
-            prev_loss = client_loss
-        else:
-            prev_loss = alpha * client_loss + (1 - alpha) * prev_loss
-
-    return {"loss": prev_loss}
+        total_loss += num_examples * client_loss
+        total_examples += num_examples
+    aggregated_loss = total_loss / total_examples if total_examples > 0 else None
+    return {"loss": aggregated_loss}
+    
 
 
 def server_fn(context: Context):

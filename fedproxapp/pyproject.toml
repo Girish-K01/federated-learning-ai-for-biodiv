@@ -24,8 +24,8 @@ serverapp = "fedproxapp.server_app:app"
 clientapp = "fedproxapp.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 30
-local-epochs = 15
+num-server-rounds = 1
+local-epochs = 1
 batch-size = 64
 verbose = false
 

@@ -8,10 +8,21 @@ from pathlib import Path
 def create_spectrogram(wav_path, jpg_path):
     y, sr = librosa.load(wav_path, sr=16000)  # Load with a fixed sample rate (adjust if needed)
     
-    # Compute spectrogram
-    S = librosa.feature.melspectrogram(y=y, sr=sr, n_mels=128, fmax=8000)
-    S_db = librosa.power_to_db(S, ref=np.max)
+    # # Compute spectrogram
+    # S = librosa.feature.melspectrogram(y=y, sr=sr, n_mels=128, fmax=8000)
+    # S_db = librosa.power_to_db(S, ref=np.max)
     
+    # Pad or truncate to 5 seconds
+    target_length = int(5 * sr)
+    if len(y) < target_length:
+        y = np.pad(y, (0, target_length - len(y)))
+    else:
+        y = y[:target_length]
+    
+    # Compute the spectrogram
+    S = librosa.stft(y, n_fft=800)
+    S_db = librosa.amplitude_to_db(np.abs(S), ref=np.max)
+
     # Plot and save spectrogram
     plt.figure(figsize=(4, 4))  # Adjust size for better aspect ratio
     librosa.display.specshow(S_db, sr=sr, x_axis='time', y_axis='mel')
@@ -33,6 +44,6 @@ def process_dataset(audio_root, image_root):
                 print(f"Converted: {wav_path} -> {jpg_path}")
 
 if __name__ == "__main__":
-    audio_dataset = "./audio_dataset"  # Change this if your dataset is stored elsewhere
-    image_dataset = "./specto_dataset"  # New dataset name
+    audio_dataset = "./audio_dataset_download"  # Change this if your dataset is stored elsewhere
+    image_dataset = "./specto_dataset_large"  # New dataset name
     process_dataset(audio_dataset, image_dataset)

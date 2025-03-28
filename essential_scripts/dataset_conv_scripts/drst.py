@@ -3,17 +3,17 @@ import shutil
 import pandas as pd
 
 # Load labels from Excel
-excel_file = "./data.xlsx"
+excel_file = "./final_data.xlsx"
 data_df = pd.read_excel(excel_file)[['file_name', 'category_id']]
 
 # Normalize category_id to avoid hidden duplicates
 data_df['category_id'] = data_df['category_id'].astype(str).str.strip()
 
 # Define original dataset path
-image_dir = "/workspace/axolotl/flowerproject/datasetv/animals_bb"
+image_dir = "/workspace/axolotl/flowerproject/animals_balanced_bb"
 
 # Define new dataset directory (Flower format)
-new_dataset_dir = "/workspace/axolotl/flowerproject/dataset_flower"
+new_dataset_dir = "/workspace/axolotl/flowerproject/vision_dataset"
 
 # Check unique categories BEFORE encoding
 labels = list(data_df['category_id'])

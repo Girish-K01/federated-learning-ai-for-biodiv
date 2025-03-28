@@ -15,6 +15,6 @@ def clear_directory(directory_path):
         print(f"Directory '{directory_path}' does not exist.")
 
 # Usage
-clear_directory("./runtime_model_saves")
-clear_directory("./runtime_model_saves_new")
-#clear_directory("./runtime_model_saves_audio")
+clear_directory("./runtime_models/runtime_model_saves")
+clear_directory("./runtime_models/runtime_model_saves_new")
+clear_directory("./runtime_models/runtime_model_saves_audio")

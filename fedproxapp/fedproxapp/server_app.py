@@ -1,4 +1,4 @@
-"""visionapp: A Flower / TensorFlow app."""
+"""fedproxapp: A Flower / TensorFlow app."""
 
 from typing import List, Tuple
 from flwr.common import Context, ndarrays_to_parameters, Metrics
@@ -87,8 +87,9 @@ def server_fn(context: Context):
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
     # Load test data for evaluation
-    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower_final")
+    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset")
     test_data = all_data_v["test"]
+    test_data.set_format("numpy")
     test_ds_v = test_data.to_tf_dataset(
         columns="image", label_cols="label", batch_size=64, shuffle=True  # Use same batch size as training if possible
     )

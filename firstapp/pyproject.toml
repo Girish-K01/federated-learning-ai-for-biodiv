@@ -24,9 +24,9 @@ serverapp = "firstapp.server_app:app"
 clientapp = "firstapp.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 1
-local-epochs = 1
-batch-size = 64
+num-server-rounds = 30
+local-epochs = 10
+batch-size = 32
 verbose = false
 
 [tool.flwr.federations]
@@ -36,6 +36,6 @@ default = "gpu-simulation"
 options.num-supernodes = 3
 
 [tool.flwr.federations.gpu-simulation]
-options.num-supernodes = 3
+options.num-supernodes = 4
 options.backend.client-resources.num-cpus = 4 
 options.backend.client-resources.num-gpus = 1.0

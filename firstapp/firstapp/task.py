@@ -1,155 +1,109 @@
-"""visionapp: A Flower / TensorFlow app."""
+"""firstapp: A Flower / TensorFlow app."""
 
 import os
-import logging
 import tensorflow as tf
 from tensorflow import keras
 from tensorflow.keras.models import model_from_json
 from flwr_datasets.partitioner import IidPartitioner
-from datasets import load_dataset, Features, Array2D, Value
+from datasets import load_dataset
+from tensorflow.keras.mixed_precision import set_global_policy
 
-# Configure logging
-logging.basicConfig(level=logging.INFO)
-logger = logging.getLogger(__name__)
+# Enable mixed precision
+set_global_policy('mixed_float16')
+
+# Enable XLA (JIT compilation for TensorFlow optimizations)
+tf.config.optimizer.set_jit(True)  
+
+# Configure GPU memory growth
+gpus = tf.config.experimental.list_physical_devices("GPU")
+for gpu in gpus:
+    tf.config.experimental.set_memory_growth(gpu, True)
+
+# Reduce TensorFlow logging verbosity
+os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
 def load_model():
-    """Load and compile a pre-trained model with MirroredStrategy."""
-    try:
-        strategy = tf.distribute.MirroredStrategy()
-        logger.info("Using MirroredStrategy for model loading")
+    with open("./models/model-sqznetaudio2.json", "r") as json_file:
+        json_model = json_file.read()
+    model = model_from_json(json_model)  # Reconstruct model
+    model.load_weights("./models/model-sqznetaudio2.h5")  # Load weights
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"]
+    )
+    return model
 
-        with strategy.scope():
-            # Attempt to load model configuration
-            model_config_path = "./models/model-bwabs.json"
-            weights_path = "./models/model-bwabs.weights.h5"
+def load_and_preprocess_image(image, label):
+    """Preprocess an image for training with SqueezeNet."""
+    # Resize to match SqueezeNet input (adjusted from 224 to 128)
+    image = tf.image.resize(image, (128, 128))
+    
+    # Convert to grayscale (single channel)
+    image = tf.image.rgb_to_grayscale(image)
+    
+    # Cast to float16 for mixed precision
+    image = tf.cast(image, tf.float16)
+    
+    # Normalize to [-1, 1] range (alternative to MobileNetV3 preprocessing)
+    image = (image / 127.5) - 1.0
+    
+    # Ensure label is int32
+    label = tf.cast(label, tf.int32)
+    
+    return image, label
 
-            if not os.path.exists(model_config_path):
-                logger.error(f"Model configuration not found: {model_config_path}")
-                raise FileNotFoundError(f"Model configuration not found at {model_config_path}")
+def augment_image(image, label):
+    """Apply data augmentation to spectrograms."""
+    # Random brightness
+    image = tf.image.random_brightness(image, max_delta=0.1)
+    
+    # Random contrast
+    image = tf.image.random_contrast(image, lower=0.9, upper=1.1)
+    
+    # Optional: small rotation
+    image = tf.image.rot90(image, tf.random.uniform(shape=[], minval=0, maxval=4, dtype=tf.int32))
+    
+    return image, label
 
-            if not os.path.exists(weights_path):
-                logger.error(f"Model weights not found: {weights_path}")
-                raise FileNotFoundError(f"Model weights not found at {weights_path}")
-
-            # Load model configuration
-            with open(model_config_path, "r") as json_file:
-                json_model = json_file.read()
-            
-            # Reconstruct and load weights
-            model = model_from_json(json_model)
-            model.load_weights(weights_path)
-            
-            # Compile with default optimizer
-            model.compile(
-                optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
-                loss="sparse_categorical_crossentropy",
-                metrics=["accuracy"]
-            )
-            
-            logger.info("Model loaded and compiled successfully")
-            return model
-
-    except Exception as e:
-        logger.error(f"Error loading model: {e}")
-        raise
-
-def load_and_preprocess_spectrogram(spectrogram, label):
-    """Preprocess a spectrogram for training with robust error handling."""
-    try:
-        # Expand dimensions and ensure correct shape
-        spectrogram = tf.expand_dims(spectrogram, axis=-1)  # Add channel dimension
-        
-        # Resize to consistent shape
-        spectrogram = tf.image.resize(spectrogram, (224, 224))
-        
-        # Ensure float32 type
-        spectrogram = tf.cast(spectrogram, tf.float32)
-        
-        # Normalize to [0, 1] range with epsilon to prevent division by zero
-        epsilon = 1e-7
-        min_val = tf.reduce_min(spectrogram)
-        max_val = tf.reduce_max(spectrogram)
-        spectrogram = (spectrogram - min_val) / (max_val - min_val + epsilon)
-        
-        # Ensure label is int32
-        label = tf.cast(label, tf.int32)
-        
-        return spectrogram, label
-
-    except Exception as e:
-        logger.error(f"Error preprocessing spectrogram: {e}")
-        raise
+# Load the federated dataset once, globally
+fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
 
 def load_data(partition_id, num_partitions):
-    """Load partitioned dataset with comprehensive error handling."""
-    try:
-        # Define features explicitly
-        features = Features({
-            'spectrogram': Array2D(dtype='float32', shape=(None, None)),
-            'label': Value(dtype='int32')
-        })
+    """Load partitioned dataset for federated learning."""
+    global fds
 
-        # Load dataset with error checking
-        try:
-            fds = load_dataset(
-                "imagefolder", 
-                data_dir="/workspace/axolotl/flowerproject/spectrogram_dataset", 
-                features=features
-            )
-        except Exception as e:
-            logger.error(f"Dataset loading error: {e}")
-            raise
+    train_dataset = fds["train"]
 
-        # Validate dataset structure
-        if "train" not in fds:
-            logger.error("No training dataset found")
-            raise ValueError("Dataset must contain a 'train' split")
+    # Apply partitioning
+    partitioner = IidPartitioner(num_partitions=num_partitions)
+    partitioner.dataset = train_dataset
 
-        train_dataset = fds["train"]
+    # Load the correct partition
+    partition = partitioner.load_partition(partition_id)
+    partition.set_format("numpy")
 
-        # Apply partitioning with logging
-        logger.info(f"Applying IidPartitioner - {num_partitions} partitions")
-        partitioner = IidPartitioner(num_partitions=num_partitions)
-        partitioner.dataset = train_dataset
+    # Split 80-20 train-test
+    partition_split = partition.train_test_split(test_size=0.25)
+    
+    # Create TF datasets with the updated batch size (64) and enable caching and prefetching
+    train_ds = partition_split["train"].to_tf_dataset(
+        columns="image", label_cols="label", batch_size=32,  # Reduced batch size for smaller model
+        shuffle=True
+    )
+    test_ds = partition_split["test"].to_tf_dataset(
+        columns="image", label_cols="label", batch_size=32,
+        shuffle=True
+    )
 
-        # Load the correct partition
-        try:
-            partition = partitioner.load_partition(partition_id)
-        except Exception as e:
-            logger.error(f"Partition loading error for partition {partition_id}: {e}")
-            raise
+    # Map the preprocessing function, then cache and prefetch for better performance
+    train_ds = train_ds.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+    # In your load_data function, add augmentation
+    train_ds = train_ds.map(augment_image, num_parallel_calls=tf.data.AUTOTUNE)
+    train_ds = train_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
+    
 
-        # Split 80-20 train-test with stratification
-        partition_split = partition.train_test_split(test_size=0.3, stratify_by_column="label")
-        
-        # Create TF datasets with preprocessing and performance optimizations
-        train_ds = partition_split["train"].to_tf_dataset(
-            columns="spectrogram", label_cols="label", batch_size=64, shuffle=True
-        )
-        test_ds = partition_split["test"].to_tf_dataset(
-            columns="spectrogram", label_cols="label", batch_size=64, shuffle=True
-        )
+    test_ds = test_ds.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+    test_ds = test_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 
-        # Apply preprocessing with error handling and performance optimization
-        train_ds = train_ds.map(
-            load_and_preprocess_spectrogram, 
-            num_parallel_calls=tf.data.AUTOTUNE
-        )
-        train_ds = train_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
-
-        test_ds = test_ds.map(
-            load_and_preprocess_spectrogram, 
-            num_parallel_calls=tf.data.AUTOTUNE
-        )
-        test_ds = test_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
-
-        # Log dataset information
-        logger.info(f"Partition {partition_id} loaded successfully")
-        logger.info(f"Training dataset size: {sum(1 for _ in train_ds)}")
-        logger.info(f"Test dataset size: {sum(1 for _ in test_ds)}")
-
-        return train_ds, test_ds
-
-    except Exception as e:
-        logger.error(f"Comprehensive data loading error: {e}")
-        raise
+    return train_ds, test_ds

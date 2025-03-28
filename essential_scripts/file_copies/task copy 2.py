@@ -1,4 +1,4 @@
-"""visionapp: A Flower / TensorFlow app."""
+"""firstapp: A Flower / TensorFlow app."""
 
 import os
 import tensorflow as tf
@@ -23,32 +23,27 @@ for gpu in gpus:
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
 def load_model():
-    """Load and compile a pre-trained model with MirroredStrategy."""
-    strategy = tf.distribute.MirroredStrategy()
-    # print(f"Number of devices: {strategy.num_replicas_in_sync}")
-
-    with strategy.scope():
-        with open("./models/model-bwabs.json", "r") as json_file:
-            json_model = json_file.read()
-        model = model_from_json(json_model)  # Reconstruct model
-        model.load_weights("./models/model-bwabs.weights.h5")  # Load weights
-        model.compile(
-            optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
-            loss="sparse_categorical_crossentropy",
-            metrics=["accuracy"]
-        )
+    with open("./models/model-bwabs.json", "r") as json_file:
+        json_model = json_file.read()
+    model = model_from_json(json_model)  # Reconstruct model
+    model.load_weights("./models/model-bwabs.weights.h5")  # Load weights
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
+        loss="sparse_categorical_crossentropy",
+        metrics=["accuracy"]
+    )
     return model
 
 def load_and_preprocess_image(image, label):
     """Preprocess an image for training with MobileNetV3."""
     image = tf.image.resize(image, (224, 224))  # Resize to match MobileNetV3
-    image = tf.cast(image, tf.float32)           # Ensure correct dtype
+    image = tf.cast(image, tf.float16)           # Ensure correct dtype
     image = tf.keras.applications.mobilenet_v3.preprocess_input(image)  # Normalize
     label = tf.cast(label, tf.int32)             # Ensure label is int32
     return image, label
 
 # Load the federated dataset once, globally
-fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset")
+fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
 
 def load_data(partition_id, num_partitions):
     """Load partitioned dataset for federated learning."""
@@ -62,9 +57,10 @@ def load_data(partition_id, num_partitions):
 
     # Load the correct partition
     partition = partitioner.load_partition(partition_id)
+    partition.set_format("numpy")
 
     # Split 80-20 train-test
-    partition_split = partition.train_test_split(test_size=0.2, stratify_by_column="label")
+    partition_split = partition.train_test_split(test_size=0.25)
     
     # Create TF datasets with the updated batch size (64) and enable caching and prefetching
     train_ds = partition_split["train"].to_tf_dataset(

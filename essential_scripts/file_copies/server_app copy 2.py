@@ -3,11 +3,10 @@
 from typing import List, Tuple
 from flwr.common import Context, ndarrays_to_parameters, Metrics
 from flwr.server import ServerApp, ServerAppComponents, ServerConfig
-from flwr.server.strategy import FedAvg, FedProx
-from datasets import load_dataset, Features, Array2D, Value
+from flwr.server.strategy import FedAvg
+from datasets import load_dataset
 import tensorflow as tf
-from firstapp.task import load_model, load_and_preprocess_spectrogram
-import json
+from firstapp.task import load_model, load_and_preprocess_image
 
 def get_evaluate_fn(test_ds):
     """Return a callback that evaluates the global model."""
@@ -18,17 +17,17 @@ def get_evaluate_fn(test_ds):
         # Tiered decay: use base_lr for early rounds, then half, then quarter
         if server_round < 10:
             lr = 0.001
-        elif server_round < 15:
+        elif server_round < 20:
             lr = 0.0005
         else:
             lr = 0.00025
         model.set_weights(parameters)
+        model.save_weights('model-bwvn.weights.h5')
         model.compile(
             optimizer=tf.keras.optimizers.Adam(learning_rate=lr),
             loss="sparse_categorical_crossentropy",
             metrics=["accuracy"]
         )
-        model.save_weights('model-bwan.weights.h5')
         loss, accuracy = model.evaluate(test_ds, verbose=0)
         return loss, {"cen_accuracy": accuracy}
     return evaluate
@@ -39,7 +38,7 @@ def on_fit_config(server_round: int) -> Metrics:
     # Tiered decay: use base_lr for early rounds, then half, then quarter
     if server_round < 10:
         lr = 0.001
-    elif server_round < 15:
+    elif server_round < 20:
         lr = 0.0005
     else:
         lr = 0.00025
@@ -51,7 +50,7 @@ def on_evaluate_config(server_round: int) -> Metrics:
     # Tiered decay: use base_lr for early rounds, then half, then quarter
     if server_round < 10:
         lr = 0.001
-    elif server_round < 15:
+    elif server_round < 20:
         lr = 0.0005
     else:
         lr = 0.00025
@@ -86,19 +85,15 @@ def server_fn(context: Context):
     # Initialize global model parameters
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
-    features = Features({
-    'spectrogram': Array2D(dtype='float32', shape=(None, None)),
-    'label': Value(dtype='int32')  # Ensure label is included
-    })
-
     # Load test data for evaluation
-    all_data = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/spectrogram_dataset", features=features)
-    test_data = all_data["test"]
-    test_ds_s = test_data.to_tf_dataset(
-        columns="spectrogram", label_cols="label", batch_size=64, shuffle=True  # Use same batch size as training if possible
+    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
+    test_data = all_data_v["test"]
+    test_data.set_format("numpy")
+    test_ds_v = test_data.to_tf_dataset(
+        columns="image", label_cols="label", batch_size=64, shuffle=True  # Use same batch size as training if possible
     )
-    test_ds_s = test_ds_s.map(load_and_preprocess_spectrogram, num_parallel_calls=tf.data.AUTOTUNE)
-    test_ds_s = test_ds_s.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
+    test_ds_v = test_ds_v.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+    test_ds_v = test_ds_v.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 
     # Define federated strategy with updated functions
     strategy = FedAvg(
@@ -110,7 +105,7 @@ def server_fn(context: Context):
         on_fit_config_fn=on_fit_config,               # Activate learning rate decay per round
         on_evaluate_config_fn=on_evaluate_config,
         fit_metrics_aggregation_fn=fit_metrics_aggregation_fn,  # Activate fit metrics aggregation
-        evaluate_fn=get_evaluate_fn(test_ds_s),
+        evaluate_fn=get_evaluate_fn(test_ds_v),
     )
     config = ServerConfig(num_rounds=num_rounds)
     return ServerAppComponents(strategy=strategy, config=config)

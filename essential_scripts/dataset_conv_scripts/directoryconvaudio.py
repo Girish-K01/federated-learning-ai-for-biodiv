@@ -3,8 +3,8 @@ import shutil
 import random
 
 # Set paths
-SOURCE_DIR = "dataset"  # Your original dataset
-TARGET_DIR = "audio_dataset"  # The new Flower-formatted dataset
+SOURCE_DIR = "./audio_dataset_large"  # Your original dataset
+TARGET_DIR = "./specto_dataset_large"  # The new Flower-formatted dataset
 
 # Get all class names and assign numeric labels
 class_names = sorted(os.listdir(SOURCE_DIR))  # Sorted for consistency
@@ -22,7 +22,7 @@ for class_name in class_names:
     if os.path.isdir(class_path):
         class_id = class_mapping[class_name]  # Convert to numeric label
         for file in os.listdir(class_path):
-            if file.endswith(".wav"):
+            if file.endswith(".jpg"):
                 all_data.append((os.path.join(class_path, file), class_id, file))
 
 # Shuffle for randomness before splitting

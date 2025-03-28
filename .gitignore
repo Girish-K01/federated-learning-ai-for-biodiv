@@ -13,3 +13,8 @@ runtime_model_saves_audio/
 runtime_model_saves_new/
 spectrogram_dataset/
 vision_dataset_new/
+runtime_models/
+animals_balanced_bb/
+vision_dataset/
+specto_dataset_large/
+vision_dataset_new.zip
