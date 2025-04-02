@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 from collections import defaultdict
 
 # Define dataset paths
-original_dataset_path = "/workspace/axolotl/flowerproject/specto_dataset_large"
+original_dataset_path = "/workspace/axolotl/flowerproject/vision_dataset"
 # new_dataset_path = "./dataset_flower_final"
 
 # # Create output directory if it doesn't exist

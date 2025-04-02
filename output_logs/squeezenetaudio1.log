@@ -1,0 +1,506 @@
+2025-03-28 11:08:55.418540: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-28 11:08:55.418655: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-28 11:08:55.418711: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-28 11:08:55.436976: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Loading project configuration... 
+Success
+2025-03-28 11:09:01.937891: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-03-28 11:09:01.937966: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-03-28 11:09:01.938015: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-03-28 11:09:01.950904: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+Downloading data:   0%|          | 0/14580 [00:00<?, ?files/s]Downloading data:  37%|███▋      | 5354/14580 [00:00<00:00, 53533.03files/s]Downloading data: 100%|██████████| 14580/14580 [00:00<00:00, 88397.38files/s]
+Downloading data:   0%|          | 0/3645 [00:00<?, ?files/s]Downloading data:  45%|████▍     | 1626/3645 [00:00<00:00, 15059.01files/s]Downloading data: 100%|██████████| 3645/3645 [00:00<00:00, 30283.39files/s]
+Generating train split: 0 examples [00:00, ? examples/s]Generating train split: 437 examples [00:00, 4269.31 examples/s]Generating train split: 970 examples [00:00, 4822.70 examples/s]Generating train split: 1490 examples [00:00, 4987.69 examples/s]Generating train split: 2045 examples [00:00, 5203.64 examples/s]Generating train split: 2576 examples [00:00, 5238.01 examples/s]Generating train split: 3100 examples [00:00, 5081.59 examples/s]Generating train split: 3612 examples [00:00, 5075.50 examples/s]Generating train split: 4144 examples [00:00, 5150.16 examples/s]Generating train split: 4675 examples [00:00, 5196.63 examples/s]Generating train split: 5214 examples [00:01, 5231.64 examples/s]Generating train split: 5985 examples [00:01, 5042.35 examples/s]Generating train split: 6500 examples [00:01, 5044.98 examples/s]Generating train split: 7013 examples [00:01, 5066.45 examples/s]Generating train split: 7734 examples [00:01, 4967.56 examples/s]Generating train split: 8254 examples [00:01, 5027.63 examples/s]Generating train split: 8800 examples [00:01, 5047.40 examples/s]Generating train split: 9536 examples [00:01, 4993.39 examples/s]Generating train split: 10055 examples [00:01, 5007.16 examples/s]Generating train split: 10690 examples [00:02, 4711.16 examples/s]Generating train split: 11207 examples [00:02, 4824.02 examples/s]Generating train split: 11722 examples [00:02, 4908.99 examples/s]Generating train split: 12251 examples [00:02, 5010.94 examples/s]Generating train split: 13004 examples [00:02, 5009.78 examples/s]Generating train split: 13510 examples [00:02, 5020.37 examples/s]Generating train split: 14028 examples [00:02, 5062.48 examples/s]Generating train split: 14537 examples [00:02, 5030.61 examples/s]Generating train split: 14580 examples [00:02, 5015.12 examples/s]
+Generating test split: 0 examples [00:00, ? examples/s]Generating test split: 504 examples [00:00, 5002.70 examples/s]Generating test split: 1037 examples [00:00, 5177.57 examples/s]Generating test split: 1779 examples [00:00, 5044.09 examples/s]Generating test split: 2500 examples [00:00, 4912.08 examples/s]Generating test split: 3026 examples [00:00, 5011.36 examples/s]Generating test split: 3645 examples [00:00, 5020.85 examples/s]Generating test split: 3645 examples [00:00, 5000.38 examples/s]
+2025-03-28 11:10:12.031174: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:06:00.0, compute capability: 7.0
+2025-03-28 11:10:12.044587: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 31141 MB memory:  -> device: 1, name: Tesla V100-SXM2-32GB, pci bus id: 0000:07:00.0, compute capability: 7.0
+2025-03-28 11:10:12.054593: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 31141 MB memory:  -> device: 2, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
+2025-03-28 11:10:12.064441: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 31141 MB memory:  -> device: 3, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0b:00.0, compute capability: 7.0
+2025-03-28 11:10:12.080501: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 31141 MB memory:  -> device: 4, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0
+2025-03-28 11:10:12.088573: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 31141 MB memory:  -> device: 5, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
+2025-03-28 11:10:12.108551: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 31141 MB memory:  -> device: 6, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
+2025-03-28 11:10:12.116239: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 31141 MB memory:  -> device: 7, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
+[36m(pid=1782417)[0m 2025-03-28 11:10:16.483299: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+[36m(pid=1782417)[0m 2025-03-28 11:10:16.483396: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+[36m(pid=1782417)[0m 2025-03-28 11:10:16.483453: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+[36m(pid=1782417)[0m 2025-03-28 11:10:16.521049: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+[36m(pid=1782417)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=30, no round_timeout
+[92mINFO [0m:      
+[92mINFO [0m:      [INIT]
+[92mINFO [0m:      Using initial global parameters provided by strategy
+[92mINFO [0m:      Starting evaluation of initial global parameters
+2025-03-28 11:11:02.635685: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f8e11d51910 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2025-03-28 11:11:02.635771: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635795: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (1): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635809: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (2): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635825: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (3): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635838: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (4): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635851: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (5): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635867: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (6): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.635882: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (7): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-03-28 11:11:02.715387: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2025-03-28 11:11:02.846811: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-03-28 11:11:06.930126: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[92mINFO [0m:      initial parameters (loss, other metrics): 3.295844554901123, {'cen_accuracy': 0.05733881890773773}
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 1]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:17:46.679857: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30833 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
+[36m(pid=1782426)[0m 2025-03-28 11:10:17.562626: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered[32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=1782426)[0m 2025-03-28 11:10:17.562689: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=1782426)[0m 2025-03-28 11:10:17.562738: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=1782426)[0m 2025-03-28 11:10:17.645473: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.[32m [repeated 7x across cluster][0m
+[36m(pid=1782426)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.[32m [repeated 7x across cluster][0m
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:17:52.682128: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30833 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:18:10.593568: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:18:16.759582: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:18:19.287591: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xb961470 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:18:19.287701: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:18:19.347995: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:18:19.977485: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:18:25.219604: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xb3e6540 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:18:25.219726: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 11:18:21.669843: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 11:18:22.427583: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 11:18:35.183022: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:18:25.294495: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:18:26.065053: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:18:45.229513: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=1782428)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
+[36m(ClientAppActor pid=1782428)[0m   saving_api.save_model(
+[36m(ClientAppActor pid=1782421)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1782421)[0m   saving_api.save_model([32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=1782425)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
+[36m(ClientAppActor pid=1782425)[0m   saving_api.save_model(
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (1, 3.311812162399292, {'cen_accuracy': 0.03923182561993599}, 838.3266438692808)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 11:33:45.094949: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 3.14225172996521, {'cen_accuracy': 0.11742112785577774}, 1719.094495743513)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 11:48:24.621794: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 3.0183191299438477, {'cen_accuracy': 0.13004115223884583}, 2593.674520894885)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 12:02:59.391258: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 2.9086880683898926, {'cen_accuracy': 0.1857338845729828}, 3454.3985094428062)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 12:17:16.893905: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 2.8964500427246094, {'cen_accuracy': 0.18463648855686188}, 4338.038657523692)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782423)[0m 2025-03-28 12:31:56.019539: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (6, 2.8426268100738525, {'cen_accuracy': 0.1731138527393341}, 5210.194619357586)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 12:46:38.424642: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (7, 2.70658278465271, {'cen_accuracy': 0.23237311840057373}, 6080.114490956068)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782423)[0m 2025-03-28 13:01:04.201071: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (8, 2.7864835262298584, {'cen_accuracy': 0.19698216021060944}, 6959.338499091566)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 9]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782423)[0m 2025-03-28 13:15:39.768937: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (9, 2.7488150596618652, {'cen_accuracy': 0.22085048258304596}, 7823.114589050412)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 10]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 13:30:05.225049: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (10, 2.5973637104034424, {'cen_accuracy': 0.255692720413208}, 8699.78653524816)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 11]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 13:44:43.243224: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (11, 2.5691661834716797, {'cen_accuracy': 0.27654320001602173}, 9576.850539170206)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 12]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 13:59:21.705874: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (12, 2.600142002105713, {'cen_accuracy': 0.24910837411880493}, 10460.214517228305)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 13]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 14:14:00.499556: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (13, 2.5203475952148438, {'cen_accuracy': 0.28175583481788635}, 11329.750599749386)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 14]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 14:28:36.392362: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (14, 2.569826602935791, {'cen_accuracy': 0.26611796021461487}, 12212.242504246533)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 15]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782423)[0m 2025-03-28 14:43:11.699256: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (15, 2.5626888275146484, {'cen_accuracy': 0.2801097333431244}, 13080.227473564446)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 16]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 14:57:44.239124: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (16, 2.5484139919281006, {'cen_accuracy': 0.3067215383052826}, 13959.302706636488)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 17]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782423)[0m 2025-03-28 15:12:20.364734: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (17, 2.4899866580963135, {'cen_accuracy': 0.30233195424079895}, 14821.21664635092)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 18]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 15:26:44.022425: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (18, 2.5426526069641113, {'cen_accuracy': 0.2831275761127472}, 15691.11057242006)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 19]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 15:41:14.377028: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (19, 2.567310094833374, {'cen_accuracy': 0.26611796021461487}, 16570.025666207075)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 20]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 15:55:58.381894: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (20, 2.4120209217071533, {'cen_accuracy': 0.3069958984851837}, 17443.958482056856)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 21]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 16:10:23.234724: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (21, 2.450672149658203, {'cen_accuracy': 0.310562402009964}, 18330.33858305961)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 22]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 16:25:13.548594: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (22, 2.4258716106414795, {'cen_accuracy': 0.31193414330482483}, 19214.346540667117)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 23]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 16:39:57.644630: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 16:40:02.753081: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (23, 2.4712398052215576, {'cen_accuracy': 0.2949245572090149}, 20104.202474862337)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 24]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 16:54:46.115840: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 2x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (24, 2.3709661960601807, {'cen_accuracy': 0.3432098627090454}, 20979.926551394165)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 25]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 17:09:20.623473: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (25, 2.4120748043060303, {'cen_accuracy': 0.3157750368118286}, 21836.006539575756)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 26]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782421)[0m 2025-03-28 17:23:36.653411: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (26, 2.434156656265259, {'cen_accuracy': 0.3086419701576233}, 22695.338531710207)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 27]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 17:38:01.440975: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (27, 2.4218757152557373, {'cen_accuracy': 0.28367626667022705}, 23570.170540727675)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 28]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 17:52:33.922252: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (28, 2.3339033126831055, {'cen_accuracy': 0.3256515860557556}, 24458.402620337903)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 29]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782425)[0m 2025-03-28 18:07:17.953690: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (29, 2.382044553756714, {'cen_accuracy': 0.3629629611968994}, 25328.934490941465)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 30]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=1782428)[0m 2025-03-28 18:21:53.495813: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 4x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (30, 2.4618513584136963, {'cen_accuracy': 0.3078189194202423}, 26194.222671464086)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 30 round(s) in 26361.59s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 3.3171982765197754
+[92mINFO [0m:      		round 2: 3.165558934211731
+[92mINFO [0m:      		round 3: 3.0186814069747925
+[92mINFO [0m:      		round 4: 2.9020938873291016
+[92mINFO [0m:      		round 5: 2.874729812145233
+[92mINFO [0m:      		round 6: 2.8050801753997803
+[92mINFO [0m:      		round 7: 2.684461295604706
+[92mINFO [0m:      		round 8: 2.7783597707748413
+[92mINFO [0m:      		round 9: 2.7334903478622437
+[92mINFO [0m:      		round 10: 2.5641008615493774
+[92mINFO [0m:      		round 11: 2.53858882188797
+[92mINFO [0m:      		round 12: 2.5542500615119934
+[92mINFO [0m:      		round 13: 2.4855655431747437
+[92mINFO [0m:      		round 14: 2.556916892528534
+[92mINFO [0m:      		round 15: 2.543423652648926
+[92mINFO [0m:      		round 16: 2.5022482872009277
+[92mINFO [0m:      		round 17: 2.4454882740974426
+[92mINFO [0m:      		round 18: 2.5089744329452515
+[92mINFO [0m:      		round 19: 2.5186752676963806
+[92mINFO [0m:      		round 20: 2.36717826128006
+[92mINFO [0m:      		round 21: 2.415589690208435
+[92mINFO [0m:      		round 22: 2.3983336687088013
+[92mINFO [0m:      		round 23: 2.415568917989731
+[92mINFO [0m:      		round 24: 2.334957033395767
+[92mINFO [0m:      		round 25: 2.3604458272457123
+[92mINFO [0m:      		round 26: 2.360453963279724
+[92mINFO [0m:      		round 27: 2.3922367990016937
+[92mINFO [0m:      		round 28: 2.2814842462539673
+[92mINFO [0m:      		round 29: 2.309006839990616
+[92mINFO [0m:      		round 30: 2.410124123096466
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 3.295844554901123
+[92mINFO [0m:      		round 1: 3.311812162399292
+[92mINFO [0m:      		round 2: 3.14225172996521
+[92mINFO [0m:      		round 3: 3.0183191299438477
+[92mINFO [0m:      		round 4: 2.9086880683898926
+[92mINFO [0m:      		round 5: 2.8964500427246094
+[92mINFO [0m:      		round 6: 2.8426268100738525
+[92mINFO [0m:      		round 7: 2.70658278465271
+[92mINFO [0m:      		round 8: 2.7864835262298584
+[92mINFO [0m:      		round 9: 2.7488150596618652
+[92mINFO [0m:      		round 10: 2.5973637104034424
+[92mINFO [0m:      		round 11: 2.5691661834716797
+[92mINFO [0m:      		round 12: 2.600142002105713
+[92mINFO [0m:      		round 13: 2.5203475952148438
+[92mINFO [0m:      		round 14: 2.569826602935791
+[92mINFO [0m:      		round 15: 2.5626888275146484
+[92mINFO [0m:      		round 16: 2.5484139919281006
+[92mINFO [0m:      		round 17: 2.4899866580963135
+[92mINFO [0m:      		round 18: 2.5426526069641113
+[92mINFO [0m:      		round 19: 2.567310094833374
+[92mINFO [0m:      		round 20: 2.4120209217071533
+[92mINFO [0m:      		round 21: 2.450672149658203
+[92mINFO [0m:      		round 22: 2.4258716106414795
+[92mINFO [0m:      		round 23: 2.4712398052215576
+[92mINFO [0m:      		round 24: 2.3709661960601807
+[92mINFO [0m:      		round 25: 2.4120748043060303
+[92mINFO [0m:      		round 26: 2.434156656265259
+[92mINFO [0m:      		round 27: 2.4218757152557373
+[92mINFO [0m:      		round 28: 2.3339033126831055
+[92mINFO [0m:      		round 29: 2.382044553756714
+[92mINFO [0m:      		round 30: 2.4618513584136963
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'loss': [(1, 0.6426820009946823),
+[92mINFO [0m:      	          (2, 0.4387665241956711),
+[92mINFO [0m:      	          (3, 0.33167265355587006),
+[92mINFO [0m:      	          (4, 0.3024149499833584),
+[92mINFO [0m:      	          (5, 0.22231152653694153),
+[92mINFO [0m:      	          (6, 0.1599947176873684),
+[92mINFO [0m:      	          (7, 0.15325859747827053),
+[92mINFO [0m:      	          (8, 0.09688348323106766),
+[92mINFO [0m:      	          (9, 0.10156281106173992),
+[92mINFO [0m:      	          (10, 0.08295467868447304),
+[92mINFO [0m:      	          (11, 0.06896871514618397),
+[92mINFO [0m:      	          (12, 0.06715113017708063),
+[92mINFO [0m:      	          (13, 0.05192410293966532),
+[92mINFO [0m:      	          (14, 0.050075020641088486),
+[92mINFO [0m:      	          (15, 0.048865845426917076),
+[92mINFO [0m:      	          (16, 0.04284971114248037),
+[92mINFO [0m:      	          (17, 0.0373899033293128),
+[92mINFO [0m:      	          (18, 0.03742548730224371),
+[92mINFO [0m:      	          (19, 0.030768643133342266),
+[92mINFO [0m:      	          (20, 0.04399630427360535),
+[92mINFO [0m:      	          (21, 0.03839913662523031),
+[92mINFO [0m:      	          (22, 0.038910891860723495),
+[92mINFO [0m:      	          (23, 0.03833743650466204),
+[92mINFO [0m:      	          (24, 0.03893417492508888),
+[92mINFO [0m:      	          (25, 0.038582093082368374),
+[92mINFO [0m:      	          (26, 0.036799469497054815),
+[92mINFO [0m:      	          (27, 0.03395935334265232),
+[92mINFO [0m:      	          (28, 0.03401387296617031),
+[92mINFO [0m:      	          (29, 0.033105462323874235),
+[92mINFO [0m:      	          (30, 0.034530405420809984)]}
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'accuracy': [(1, 0.040296053513884544),
+[92mINFO [0m:      	              (2, 0.1038925452157855),
+[92mINFO [0m:      	              (3, 0.12801534496247768),
+[92mINFO [0m:      	              (4, 0.1905153477564454),
+[92mINFO [0m:      	              (5, 0.19161184504628181),
+[92mINFO [0m:      	              (6, 0.1979166641831398),
+[92mINFO [0m:      	              (7, 0.2234100867062807),
+[92mINFO [0m:      	              (8, 0.20257675647735596),
+[92mINFO [0m:      	              (9, 0.22039473429322243),
+[92mINFO [0m:      	              (10, 0.2823465019464493),
+[92mINFO [0m:      	              (11, 0.2861842066049576),
+[92mINFO [0m:      	              (12, 0.2870065774768591),
+[92mINFO [0m:      	              (13, 0.29632675647735596),
+[92mINFO [0m:      	              (14, 0.2746710479259491),
+[92mINFO [0m:      	              (15, 0.28015351109206676),
+[92mINFO [0m:      	              (16, 0.32565789110958576),
+[92mINFO [0m:      	              (17, 0.31962719559669495),
+[92mINFO [0m:      	              (18, 0.3020833358168602),
+[92mINFO [0m:      	              (19, 0.27796052396297455),
+[92mINFO [0m:      	              (20, 0.31551534682512283),
+[92mINFO [0m:      	              (21, 0.329221498221159),
+[92mINFO [0m:      	              (22, 0.3204495646059513),
+[92mINFO [0m:      	              (23, 0.3040021900087595),
+[92mINFO [0m:      	              (24, 0.3514254316687584),
+[92mINFO [0m:      	              (25, 0.3316885977983475),
+[92mINFO [0m:      	              (26, 0.3486842066049576),
+[92mINFO [0m:      	              (27, 0.28837719187140465),
+[92mINFO [0m:      	              (28, 0.3410087786614895),
+[92mINFO [0m:      	              (29, 0.4002192970365286),
+[92mINFO [0m:      	              (30, 0.3207236882299185)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'cen_accuracy': [(0, 0.05733881890773773),
+[92mINFO [0m:      	                  (1, 0.03923182561993599),
+[92mINFO [0m:      	                  (2, 0.11742112785577774),
+[92mINFO [0m:      	                  (3, 0.13004115223884583),
+[92mINFO [0m:      	                  (4, 0.1857338845729828),
+[92mINFO [0m:      	                  (5, 0.18463648855686188),
+[92mINFO [0m:      	                  (6, 0.1731138527393341),
+[92mINFO [0m:      	                  (7, 0.23237311840057373),
+[92mINFO [0m:      	                  (8, 0.19698216021060944),
+[92mINFO [0m:      	                  (9, 0.22085048258304596),
+[92mINFO [0m:      	                  (10, 0.255692720413208),
+[92mINFO [0m:      	                  (11, 0.27654320001602173),
+[92mINFO [0m:      	                  (12, 0.24910837411880493),
+[92mINFO [0m:      	                  (13, 0.28175583481788635),
+[92mINFO [0m:      	                  (14, 0.26611796021461487),
+[92mINFO [0m:      	                  (15, 0.2801097333431244),
+[92mINFO [0m:      	                  (16, 0.3067215383052826),
+[92mINFO [0m:      	                  (17, 0.30233195424079895),
+[92mINFO [0m:      	                  (18, 0.2831275761127472),
+[92mINFO [0m:      	                  (19, 0.26611796021461487),
+[92mINFO [0m:      	                  (20, 0.3069958984851837),
+[92mINFO [0m:      	                  (21, 0.310562402009964),
+[92mINFO [0m:      	                  (22, 0.31193414330482483),
+[92mINFO [0m:      	                  (23, 0.2949245572090149),
+[92mINFO [0m:      	                  (24, 0.3432098627090454),
+[92mINFO [0m:      	                  (25, 0.3157750368118286),
+[92mINFO [0m:      	                  (26, 0.3086419701576233),
+[92mINFO [0m:      	                  (27, 0.28367626667022705),
+[92mINFO [0m:      	                  (28, 0.3256515860557556),
+[92mINFO [0m:      	                  (29, 0.3629629611968994),
+[92mINFO [0m:      	                  (30, 0.3078189194202423)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=1782423)[0m 2025-03-28 18:21:55.286354: E tensorflow/core/grappler/optimizers/meta_optimizer.cc:961] layout failed: INVALID_ARGUMENT: Size of values 0 does not match size of permutation 4 @ fanin shape inSqueezeNet_Spectrogram/drop/dropout/SelectV2-2-TransposeNHWCToNCHW-LayoutOptimizer[32m [repeated 3x across cluster][0m
+Server Round 1: Learning Rate = 0.001
+Server Round 2: Learning Rate = 0.001
+Server Round 3: Learning Rate = 0.001
+Server Round 4: Learning Rate = 0.001
+Server Round 5: Learning Rate = 0.001
+Server Round 6: Learning Rate = 0.001
+Server Round 7: Learning Rate = 0.001
+Server Round 8: Learning Rate = 0.001
+Server Round 9: Learning Rate = 0.001
+Server Round 10: Learning Rate = 0.0005
+Server Round 11: Learning Rate = 0.0005
+Server Round 12: Learning Rate = 0.0005
+Server Round 13: Learning Rate = 0.0005
+Server Round 14: Learning Rate = 0.0005
+Server Round 15: Learning Rate = 0.0005
+Server Round 16: Learning Rate = 0.0005
+Server Round 17: Learning Rate = 0.0005
+Server Round 18: Learning Rate = 0.0005
+Server Round 19: Learning Rate = 0.0005
+Server Round 20: Learning Rate = 0.00025
+Server Round 21: Learning Rate = 0.00025
+Server Round 22: Learning Rate = 0.00025
+Server Round 23: Learning Rate = 0.00025
+Server Round 24: Learning Rate = 0.00025
+Server Round 25: Learning Rate = 0.00025
+Server Round 26: Learning Rate = 0.00025
+Server Round 27: Learning Rate = 0.00025
+Server Round 28: Learning Rate = 0.00025
+Server Round 29: Learning Rate = 0.00025
+Server Round 30: Learning Rate = 0.00025

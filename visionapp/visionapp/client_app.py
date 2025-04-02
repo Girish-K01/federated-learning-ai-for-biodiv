@@ -10,9 +10,9 @@ import os
 # Define Flower Client and client_fn
 class FlowerClient(NumPyClient):
     def __init__(
-        self, model, train_ds, test_ds, epochs, verbose, pid, context
+        self, model, train_ds, test_ds, epochs, verbose, pid
     ):
-        self.client_state = context
+        #self.client_state = context
         self.model = model
         self.train_ds = train_ds
         self.test_ds = test_ds
@@ -34,7 +34,7 @@ class FlowerClient(NumPyClient):
         # Retrieve client id from config if available
         client_id = self.pid
         # Create a unique folder for this client if it doesn't exist
-        save_dir = os.path.join("./runtime_model_saves/")
+        save_dir = os.path.join("./runtime_models/runtime_model_saves/")
         model_filename = f'client_{client_id}_best_model{config["sr"]}.h5'
         os.makedirs(save_dir, exist_ok=True)
         final_path = os.path.join(save_dir, model_filename)
@@ -113,7 +113,7 @@ def client_fn(context: Context):
 
     # Return Client instance
     return FlowerClient(
-        net, train_ds, test_ds, epochs, verbose, partition_id, context
+        net, train_ds, test_ds, epochs, verbose, partition_id
     ).to_client()
 
 

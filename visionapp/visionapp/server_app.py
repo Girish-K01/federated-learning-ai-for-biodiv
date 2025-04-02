@@ -3,11 +3,10 @@
 from typing import List, Tuple
 from flwr.common import Context, ndarrays_to_parameters, Metrics
 from flwr.server import ServerApp, ServerAppComponents, ServerConfig
-from flwr.server.strategy import FedAvg, FedAvgM
+from flwr.server.strategy import FedAvg
 from datasets import load_dataset
 import tensorflow as tf
 from visionapp.task import load_model, load_and_preprocess_image
-import json
 
 def get_evaluate_fn(test_ds):
     """Return a callback that evaluates the global model."""
@@ -16,12 +15,12 @@ def get_evaluate_fn(test_ds):
         model = load_model()
         lr = 0.001
         # Tiered decay: use base_lr for early rounds, then half, then quarter
-        if server_round < 10:
-            lr = 0.0005  # Reduce by half
-        elif server_round < 20:
-            lr = 0.00025
+        if server_round < 20:
+            lr = 0.001
+        elif server_round < 25:
+            lr = 0.0005
         else:
-            lr = 0.0001
+            lr = 0.00025
         model.set_weights(parameters)
         model.save_weights('model-bwvn.weights.h5')
         model.compile(
@@ -37,25 +36,24 @@ def on_fit_config(server_round: int) -> Metrics:
     """Adjusts learning rate based on current round with tiered decay."""
     lr = 0.001
     # Tiered decay: use base_lr for early rounds, then half, then quarter
-    if server_round < 10:
-        lr = 0.0005  # Reduce by half
-    elif server_round < 20:
-        lr = 0.00025
+    if server_round < 20:
+        lr = 0.001
+    elif server_round < 25:
+        lr = 0.0005
     else:
-        lr = 0.0001
+        lr = 0.00025
     return {"lr": lr, "sr": server_round}
 
 def on_evaluate_config(server_round: int) -> Metrics:
     """Adjusts learning rate based on current round with tiered decay."""
     lr = 0.001
     # Tiered decay: use base_lr for early rounds, then half, then quarter
-    if server_round < 10:
-        lr = 0.0005  # Reduce by half
-    elif server_round < 20:
-        lr = 0.00025
+    if server_round < 20:
+        lr = 0.001
+    elif server_round < 25:
+        lr = 0.0005
     else:
-        lr = 0.0001
-
+        lr = 0.00025
     return {"lr": lr, "sr": server_round}
 
 def weighted_average(metrics: List[Tuple[int, Metrics]]) -> Metrics:
@@ -90,7 +88,7 @@ def server_fn(context: Context):
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
     # Load test data for evaluation
-    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/dataset_flower_final")
+    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/vision_dataset")
     test_data = all_data_v["test"]
     test_ds_v = test_data.to_tf_dataset(
         columns="image", label_cols="label", batch_size=64, shuffle=True  # Use same batch size as training if possible
@@ -99,7 +97,7 @@ def server_fn(context: Context):
     test_ds_v = test_ds_v.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 
     # Define federated strategy with updated functions
-    strategy = FedAvgM(
+    strategy = FedAvg(
         fraction_fit=1.0,
         fraction_evaluate=1.0,
         min_available_clients=2,
@@ -109,7 +107,6 @@ def server_fn(context: Context):
         on_evaluate_config_fn=on_evaluate_config,
         fit_metrics_aggregation_fn=fit_metrics_aggregation_fn,  # Activate fit metrics aggregation
         evaluate_fn=get_evaluate_fn(test_ds_v),
-        server_momentum=0.75
     )
     config = ServerConfig(num_rounds=num_rounds)
     return ServerAppComponents(strategy=strategy, config=config)
