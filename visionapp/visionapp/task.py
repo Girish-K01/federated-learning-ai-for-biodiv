@@ -22,36 +22,139 @@ for gpu in gpus:
 # Reduce TensorFlow logging verbosity
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
-def load_model():
-    with open("./models/model-netvisionnewdata.json", "r") as json_file:
-        json_model = json_file.read()
-    model = model_from_json(json_model)  # Reconstruct model
-    model.load_weights("./models/model-netvisionewdata.h5")  # Load weights
-    model.compile(
-        optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
-        loss="sparse_categorical_crossentropy",
-        metrics=["accuracy"]
+def create_day_night_aware_model(num_classes=82):
+    """Create a camera trap optimized model with day/night awareness."""
+    # Base feature extractor
+    base_model = tf.keras.applications.MobileNetV3Small(
+        input_shape=(224, 224, 3),
+        include_top=False,
+        weights="imagenet"
     )
+    
+    # Unfreeze the top layers for fine-tuning
+    for layer in base_model.layers[-30:]:
+        layer.trainable = True
+    
+    # Main input for the image
+    inputs = tf.keras.Input(shape=(224, 224, 3))
+    
+    # Pass through base model
+    x = base_model(inputs)
+    
+    # Add Squeeze-and-Excitation block
+    se_ratio = 0.25
+    channels = tf.keras.backend.int_shape(x)[-1]
+    
+    # Squeeze (global average pooling)
+    se = tf.keras.layers.GlobalAveragePooling2D()(x)
+    se = tf.keras.layers.Reshape((1, 1, channels))(se)
+    
+    # Excitation (two FC layers with bottleneck)
+    se = tf.keras.layers.Conv2D(
+        filters=max(1, int(channels * se_ratio)),
+        kernel_size=1,
+        activation='swish'
+    )(se)
+    se = tf.keras.layers.Conv2D(
+        filters=channels,
+        kernel_size=1,
+        activation='sigmoid'
+    )(se)
+    
+    # Scale the input features
+    x = tf.keras.layers.Multiply()([x, se])
+    
+    # Continue with spatial pooling
+    x = tf.keras.layers.GlobalAveragePooling2D()(x)
+    
+    # Add dropout for regularization
+    x = tf.keras.layers.Dropout(0.5)(x)
+    
+    # Final classification layer
+    outputs = tf.keras.layers.Dense(num_classes, activation='softmax')(x)
+    
+    # Create model
+    model = tf.keras.Model(inputs=inputs, outputs=outputs)
+    
+    # Compile with learning rate scheduler
+    lr_schedule = tf.keras.optimizers.schedules.ExponentialDecay(
+        initial_learning_rate=0.001,
+        decay_steps=500,
+        decay_rate=0.95,
+        staircase=True
+    )
+    
+    model.compile(
+        optimizer=tf.keras.optimizers.Adam(learning_rate=lr_schedule),
+        loss='sparse_categorical_crossentropy',
+        metrics=['accuracy']
+    )
+    
     return model
 
+def apply_clahe(image):
+    """Apply CLAHE to enhance contrast especially in night images."""
+    # Convert to LAB color space
+    if tf.shape(image)[-1] == 3:  # Only for RGB images
+        # Convert to uint8 for CLAHE
+        image_uint8 = tf.cast(image * 255.0, tf.uint8)
+        # Convert to numpy, apply CLAHE, convert back to tensor
+        image_yuv = tf.image.rgb_to_yuv(image_uint8)
+        # Extract luminance channel
+        y_channel = image_yuv[..., 0:1]
+        # Normalize to 0-1 for TF operations
+        y_channel = tf.cast(y_channel, tf.float32) / 255.0
+        # Apply histogram equalization to luminance channel
+        y_equalized = tf.image.per_image_standardization(y_channel)
+        # Scale back to 0-255 range
+        y_equalized = tf.cast(y_equalized * 255.0, tf.uint8)
+        # Combine with original UV channels
+        result = tf.concat([
+            tf.cast(y_equalized, tf.float32), 
+            tf.cast(image_yuv[..., 1:], tf.float32)
+        ], axis=-1)
+        # Convert back to RGB
+        result = tf.image.yuv_to_rgb(result)
+        return result / 255.0
+    return image
+
+def bilateral_filter_tf(image):
+    """Simplified bilateral filter approximation in TensorFlow."""
+    # This is a simplified version that can run in TF graph mode
+    # Gaussian blur while preserving edges
+    blurred = tf.image.gaussian_filter2d(image, filter_shape=[5, 5], sigma=1.5)
+    # Edge-aware blending
+    edges = tf.abs(image - blurred)
+    edge_weight = tf.exp(-tf.reduce_sum(edges, axis=-1, keepdims=True) * 10)
+    filtered = image * edge_weight + blurred * (1 - edge_weight)
+    return filtered
+
 def load_and_preprocess_image(image, label):
-    """Preprocess an image for training with MobileNetV3."""
-    image = tf.image.resize(image, (224, 224))  # Resize to match MobileNetV3
-    image = tf.cast(image, tf.float16)           # Ensure correct dtype
-    image = tf.keras.applications.mobilenet_v3.preprocess_input(image)  # Normalize
-    label = tf.cast(label, tf.int32)             # Ensure label is int32
+    """Enhanced preprocessing pipeline for day/night camera trap images."""
+    image = tf.image.resize(image, (224, 224))
+    image = tf.cast(image, tf.float32) / 255.0  # Normalize to 0-1
+    
+    # Apply CLAHE-like enhancement
+    image = apply_clahe(image)
+    
+    # Apply bilateral filter to reduce noise while preserving edges
+    image = bilateral_filter_tf(image)
+    
+    # Standard MobileNetV3 preprocessing
+    image = image * 2.0 - 1.0  # Scale to [-1, 1]
+    
+    label = tf.cast(label, tf.int32)
     return image, label
 
-# Load the federated dataset once, globally
-fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/vision_dataset")
+fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/vision_final")
 
 def load_data(partition_id, num_partitions):
-    """Load partitioned dataset for federated learning."""
+    """Load partitioned dataset with enhanced preprocessing for camera traps."""
     global fds
 
     train_dataset = fds["train"]
 
-    # Apply partitioning
+    # Apply partitioning - consider using non-IID partitioner for ecological data
     partitioner = IidPartitioner(num_partitions=num_partitions)
     partitioner.dataset = train_dataset
 
@@ -59,21 +162,58 @@ def load_data(partition_id, num_partitions):
     partition = partitioner.load_partition(partition_id)
 
     # Split 80-20 train-test
-    partition_split = partition.train_test_split(test_size=0.25) #change to 0.3 and see
+    partition_split = partition.train_test_split(test_size=0.25)
     
-    # Create TF datasets with the updated batch size (64) and enable caching and prefetching
+    # Create TF datasets with adjusted batch size
     train_ds = partition_split["train"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=64, shuffle=True
+        columns="image", label_cols="label", batch_size=32, shuffle=True
     )
     test_ds = partition_split["test"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=64, shuffle=True
+        columns="image", label_cols="label", batch_size=32, shuffle=False
     )
 
-    # Map the preprocessing function, then cache and prefetch for better performance
+    # Apply enhanced preprocessing
     train_ds = train_ds.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
+    
+    # Add data augmentation for training only
+    train_ds = train_ds.map(
+        lambda x, y: (tf.cond(
+            tf.random.uniform([], 0, 1) > 0.5,
+            lambda: tf.image.random_brightness(x, 0.2),
+            lambda: x
+        ), y),
+        num_parallel_calls=tf.data.AUTOTUNE
+    )
+    
     train_ds = train_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
-
     test_ds = test_ds.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
     test_ds = test_ds.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 
     return train_ds, test_ds
+
+def load_model():
+    """Load or create a camera trap optimized model."""
+    try:
+        with open("./models/model-camtrapv.json", "r") as json_file:
+            json_model = json_file.read()
+        model = model_from_json(json_model)
+        model.load_weights("./models/model-camtrapv.h5")
+        
+        # Recompile with updated learning rate schedule
+        lr_schedule = tf.keras.optimizers.schedules.ExponentialDecay(
+            initial_learning_rate=0.001,
+            decay_steps=500,
+            decay_rate=0.95,
+            staircase=True
+        )
+        
+        model.compile(
+            optimizer=tf.keras.optimizers.Adam(learning_rate=lr_schedule),
+            loss="sparse_categorical_crossentropy",
+            metrics=["accuracy"]
+        )
+    except (FileNotFoundError, ValueError):
+        # Create model if loading fails
+        model = create_day_night_aware_model()
+        
+    return model

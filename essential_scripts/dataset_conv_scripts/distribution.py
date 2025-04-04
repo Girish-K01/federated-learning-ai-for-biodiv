@@ -5,14 +5,14 @@ import matplotlib.pyplot as plt
 from collections import defaultdict
 
 # Define dataset paths
-original_dataset_path = "/workspace/axolotl/flowerproject/vision_dataset"
-# new_dataset_path = "./dataset_flower_final"
+original_dataset_path = "/workspace/axolotl/flowerproject/vision_dataset_fixed"
+new_dataset_path = "./vision_final"
 
-# # Create output directory if it doesn't exist
-# if os.path.exists(new_dataset_path):
-#     print(f"Removing existing output directory: {new_dataset_path}")
-#     shutil.rmtree(new_dataset_path)
-# os.makedirs(new_dataset_path, exist_ok=True)
+# Create output directory if it doesn't exist
+if os.path.exists(new_dataset_path):
+    print(f"Removing existing output directory: {new_dataset_path}")
+    shutil.rmtree(new_dataset_path)
+os.makedirs(new_dataset_path, exist_ok=True)
 
 # Function to count images per class
 def count_images(dataset_path):
@@ -90,54 +90,54 @@ for class_label, counts in classes_to_remove[:5]:  # Show first 5
 if len(classes_to_remove) > 5:
     print(f"  ... and {len(classes_to_remove) - 5} more classes")
 
-# # Create visualization of class distribution
-# plt.figure(figsize=(12, 6))
-# plt.hist(total_counts, bins=30, alpha=0.7)
-# plt.axvline(x=adaptive_threshold, color='r', linestyle='--', label=f'Threshold: {adaptive_threshold}')
-# plt.axvline(x=mean_samples, color='g', linestyle='--', label=f'Mean: {mean_samples:.1f}')
-# plt.axvline(x=median_samples, color='b', linestyle='--', label=f'Median: {median_samples:.1f}')
-# plt.xlabel('Number of Images per Class')
-# plt.ylabel('Frequency')
-# plt.title('Distribution of Images per Class')
-# plt.legend()
-# plt.grid(True, alpha=0.3)
-# plt.savefig(os.path.join(new_dataset_path, 'class_distribution.png'))
-# print("\nClass distribution visualization saved to 'class_distribution.png'")
+# Create visualization of class distribution
+plt.figure(figsize=(12, 6))
+plt.hist(total_counts, bins=30, alpha=0.7)
+plt.axvline(x=adaptive_threshold, color='r', linestyle='--', label=f'Threshold: {adaptive_threshold}')
+plt.axvline(x=mean_samples, color='g', linestyle='--', label=f'Mean: {mean_samples:.1f}')
+plt.axvline(x=median_samples, color='b', linestyle='--', label=f'Median: {median_samples:.1f}')
+plt.xlabel('Number of Images per Class')
+plt.ylabel('Frequency')
+plt.title('Distribution of Images per Class')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.savefig(os.path.join(new_dataset_path, 'class_distribution.png'))
+print("\nClass distribution visualization saved to 'class_distribution.png'")
 
-# # Create the final dataset without low-sample classes
-# removed_image_count = 0
-# kept_image_count = 0
+# Create the final dataset without low-sample classes
+removed_image_count = 0
+kept_image_count = 0
 
-# for split in ['train', 'test']:
-#     src_split_path = os.path.join(original_dataset_path, split)
-#     dst_split_path = os.path.join(new_dataset_path, split)
-#     if not os.path.exists(dst_split_path):
-#         os.makedirs(dst_split_path)
+for split in ['train', 'test']:
+    src_split_path = os.path.join(original_dataset_path, split)
+    dst_split_path = os.path.join(new_dataset_path, split)
+    if not os.path.exists(dst_split_path):
+        os.makedirs(dst_split_path)
     
-#     for class_label in os.listdir(src_split_path):
-#         src_class_path = os.path.join(src_split_path, class_label)
+    for class_label in os.listdir(src_split_path):
+        src_class_path = os.path.join(src_split_path, class_label)
         
-#         # Skip classes to be removed
-#         if any(class_label == x[0] for x in classes_to_remove):
-#             removed_image_count += len(os.listdir(src_class_path))
-#             continue
+        # Skip classes to be removed
+        if any(class_label == x[0] for x in classes_to_remove):
+            removed_image_count += len(os.listdir(src_class_path))
+            continue
             
-#         # Copy the rest
-#         dst_class_path = os.path.join(dst_split_path, class_label)
-#         shutil.copytree(src_class_path, dst_class_path)
-#         kept_image_count += len(os.listdir(src_class_path))
+        # Copy the rest
+        dst_class_path = os.path.join(dst_split_path, class_label)
+        shutil.copytree(src_class_path, dst_class_path)
+        kept_image_count += len(os.listdir(src_class_path))
 
-# # Save class mapping for future reference
-# with open(os.path.join(new_dataset_path, 'class_mapping.txt'), 'w') as f:
-#     f.write("Original Class ID -> New Class ID\n")
-#     f.write("---------------------------\n")
-#     for new_idx, (class_label, _) in enumerate(sorted([x for x in classes_to_keep], key=lambda x: int(x[0]))):
-#         f.write(f"{class_label} -> {new_idx}\n")
+# Save class mapping for future reference
+with open(os.path.join(new_dataset_path, 'class_mapping.txt'), 'w') as f:
+    f.write("Original Class ID -> New Class ID\n")
+    f.write("---------------------------\n")
+    for new_idx, (class_label, _) in enumerate(sorted([x for x in classes_to_keep], key=lambda x: int(x[0]))):
+        f.write(f"{class_label} -> {new_idx}\n")
 
-# # Create a summary
-# print("\nDataset filtering complete!")
-# print(f"  Original: {total_images['total']} images across {len(class_counts)} classes")
-# print(f"  Filtered: {kept_image_count} images across {len(classes_to_keep)} classes")
-# print(f"  Removed: {removed_image_count} images from {len(classes_to_remove)} classes")
-# print(f"  New dataset path: {new_dataset_path}")
-# print(f"  Class mapping saved to: {os.path.join(new_dataset_path, 'class_mapping.txt')}")
+# Create a summary
+print("\nDataset filtering complete!")
+print(f"  Original: {total_images['total']} images across {len(class_counts)} classes")
+print(f"  Filtered: {kept_image_count} images across {len(classes_to_keep)} classes")
+print(f"  Removed: {removed_image_count} images from {len(classes_to_remove)} classes")
+print(f"  New dataset path: {new_dataset_path}")
+print(f"  Class mapping saved to: {os.path.join(new_dataset_path, 'class_mapping.txt')}")

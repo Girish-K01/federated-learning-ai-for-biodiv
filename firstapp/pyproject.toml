@@ -24,8 +24,8 @@ serverapp = "firstapp.server_app:app"
 clientapp = "firstapp.client_app:app"
 
 [tool.flwr.app.config]
-num-server-rounds = 30
-local-epochs = 10
+num-server-rounds = 8
+local-epochs = 15
 batch-size = 32
 verbose = false
 
