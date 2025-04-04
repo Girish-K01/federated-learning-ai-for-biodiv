@@ -96,37 +96,74 @@ def apply_clahe(image):
     """Apply CLAHE to enhance contrast especially in night images."""
     # Convert to LAB color space
     if tf.shape(image)[-1] == 3:  # Only for RGB images
+        # Make sure image is in range [0,1]
+        image = tf.clip_by_value(image, 0.0, 1.0)
+        
         # Convert to uint8 for CLAHE
         image_uint8 = tf.cast(image * 255.0, tf.uint8)
-        # Convert to numpy, apply CLAHE, convert back to tensor
-        image_yuv = tf.image.rgb_to_yuv(image_uint8)
+        
+        # Convert to YUV color space using uint8 input
+        try:
+            image_yuv = tf.image.rgb_to_yuv(image_uint8)
+        except TypeError:
+            # Alternative approach if the above fails
+            # First convert back to float32 in [0,1] range as tf.image.rgb_to_yuv may expect this format
+            image_float = tf.cast(image_uint8, tf.float32) / 255.0
+            image_yuv = tf.image.rgb_to_yuv(image_float)
+            image_yuv = tf.cast(image_yuv * 255.0, tf.uint8)  # Convert back to uint8
+            
         # Extract luminance channel
         y_channel = image_yuv[..., 0:1]
-        # Normalize to 0-1 for TF operations
-        y_channel = tf.cast(y_channel, tf.float32) / 255.0
-        # Apply histogram equalization to luminance channel
-        y_equalized = tf.image.per_image_standardization(y_channel)
-        # Scale back to 0-255 range
-        y_equalized = tf.cast(y_equalized * 255.0, tf.uint8)
+        
+        # Apply histogram equalization to Y channel
+        y_float = tf.cast(y_channel, tf.float32) / 255.0
+        y_equalized = tf.image.per_image_standardization(y_float)
+        y_equalized = tf.clip_by_value(y_equalized, -1.0, 1.0)  # Clip values
+        y_equalized = (y_equalized + 1.0) / 2.0 * 255.0  # Rescale to [0,255]
+        y_equalized = tf.cast(y_equalized, tf.uint8)
+        
         # Combine with original UV channels
         result = tf.concat([
-            tf.cast(y_equalized, tf.float32), 
-            tf.cast(image_yuv[..., 1:], tf.float32)
+            tf.cast(y_equalized, tf.float32) / 255.0, 
+            tf.cast(image_yuv[..., 1:], tf.float32) / 255.0
         ], axis=-1)
+        
         # Convert back to RGB
         result = tf.image.yuv_to_rgb(result)
-        return result / 255.0
+        return tf.clip_by_value(result, 0.0, 1.0)  # Ensure output is in [0,1]
+    
     return image
 
 def bilateral_filter_tf(image):
-    """Simplified bilateral filter approximation in TensorFlow."""
-    # This is a simplified version that can run in TF graph mode
-    # Gaussian blur while preserving edges
-    blurred = tf.image.gaussian_filter2d(image, filter_shape=[5, 5], sigma=1.5)
-    # Edge-aware blending
+    """Simplified bilateral filter implementation compatible with older TF versions."""
+    # Use standard Gaussian blur as a fallback
+    # Create a simple Gaussian blur using depthwise convolution
+    kernel_size = 5
+    sigma = 1.5
+    
+    # Create a 2D Gaussian kernel
+    x = tf.range(-kernel_size // 2 + 1, kernel_size // 2 + 1, dtype=tf.float32)
+    x, y = tf.meshgrid(x, x)
+    kernel = tf.exp(-(x**2 + y**2) / (2 * sigma**2))
+    kernel = kernel / tf.reduce_sum(kernel)
+    
+    # Reshape kernel for depthwise convolution
+    kernel = tf.reshape(kernel, [kernel_size, kernel_size, 1, 1])
+    kernel = tf.tile(kernel, [1, 1, 3, 1])  # Repeat for each channel
+    
+    # Expand dimensions for convolution
+    image_expanded = tf.expand_dims(image, axis=0)
+    
+    # Apply convolution
+    blurred = tf.nn.depthwise_conv2d(
+        image_expanded, kernel, strides=[1, 1, 1, 1], padding='SAME')
+    blurred = tf.squeeze(blurred, axis=0)
+    
+    # Simple edge-aware blending
     edges = tf.abs(image - blurred)
     edge_weight = tf.exp(-tf.reduce_sum(edges, axis=-1, keepdims=True) * 10)
     filtered = image * edge_weight + blurred * (1 - edge_weight)
+    
     return filtered
 
 def load_and_preprocess_image(image, label):
