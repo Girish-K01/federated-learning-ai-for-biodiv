@@ -2,7 +2,7 @@ import os
 import multiprocessing
 
 # Path to dataset
-dataset_path = "/workspace/axolotl/flowerproject/audio_dataset_large"
+dataset_path = "/workspace/axolotl/flowerproject/vision_final"
 
 def count_images(category):
     """Counts the number of images in a category directory."""
