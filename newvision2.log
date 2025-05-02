@@ -74,3 +74,71 @@ To enable the following instructions: AVX2 FMA, in other operations, rebuild Ten
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 2]
 [92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 2.651977777481079, {'cen_accuracy': 0.3319259285926819}, 908.3842831850052)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 2.442856788635254, {'cen_accuracy': 0.3965925872325897}, 1336.7628604248166)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 2.3483519554138184, {'cen_accuracy': 0.4295555651187897}, 1759.2490528970957)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_fit: received 5 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 2.3177225589752197, {'cen_accuracy': 0.4440000057220459}, 2185.6735097169876)
+[92mINFO [0m:      configure_evaluate: strategy sampled 5 clients (out of 5)
+[92mINFO [0m:      aggregate_evaluate: received 5 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 5 round(s) in 2258.46s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 3.2783876419067384
+[92mINFO [0m:      		round 2: 2.5464539527893066
+[92mINFO [0m:      		round 3: 2.2769969701766968
+[92mINFO [0m:      		round 4: 2.147830629348755
+[92mINFO [0m:      		round 5: 2.091519570350647
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 4.591467380523682
+[92mINFO [0m:      		round 1: 3.320582151412964
+[92mINFO [0m:      		round 2: 2.651977777481079
+[92mINFO [0m:      		round 3: 2.442856788635254
+[92mINFO [0m:      		round 4: 2.3483519554138184
+[92mINFO [0m:      		round 5: 2.3177225589752197
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'loss': [(1, 0.027562853321433066),
+[92mINFO [0m:      	          (2, 0.039534909464418885),
+[92mINFO [0m:      	          (3, 0.044275817647576335),
+[92mINFO [0m:      	          (4, 0.03510450422763824),
+[92mINFO [0m:      	          (5, 0.03920640200376511)]}
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'accuracy': [(1, 0.2132592611014843),
+[92mINFO [0m:      	              (2, 0.3524444431066513),
+[92mINFO [0m:      	              (3, 0.43348148465156555),
+[92mINFO [0m:      	              (4, 0.47925925850868223),
+[92mINFO [0m:      	              (5, 0.5020000040531158)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'cen_accuracy': [(0, 0.013481481932103634),
+[92mINFO [0m:      	                  (1, 0.19992592930793762),
+[92mINFO [0m:      	                  (2, 0.3319259285926819),
+[92mINFO [0m:      	                  (3, 0.3965925872325897),
+[92mINFO [0m:      	                  (4, 0.4295555651187897),
+[92mINFO [0m:      	                  (5, 0.4440000057220459)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=635819)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.[32m [repeated 2x across cluster][0m
+[36m(ClientAppActor pid=635819)[0m   saving_api.save_model([32m [repeated 2x across cluster][0m
+Server Round 1: Learning Rate = 0.001
+Server Round 2: Learning Rate = 0.001
+Server Round 3: Learning Rate = 0.001
+Server Round 4: Learning Rate = 0.001
+Server Round 5: Learning Rate = 0.001
