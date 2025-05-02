@@ -87,11 +87,12 @@ def server_fn(context: Context):
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
     # Load test data for evaluation
-    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
+    #all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
+    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/vision_final")
     test_data = all_data_v["test"]
     test_data.set_format("numpy")
     test_ds_v = test_data.to_tf_dataset(
-        columns="image", label_cols="label", batch_size=32, shuffle=True  # Use same batch size as training if possible
+        columns="image", label_cols="label", batch_size=64, shuffle=True  # Use same batch size as training if possible
     )
     test_ds_v = test_ds_v.map(load_and_preprocess_image, num_parallel_calls=tf.data.AUTOTUNE)
     test_ds_v = test_ds_v.cache().prefetch(buffer_size=tf.data.AUTOTUNE)

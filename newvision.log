@@ -1,95 +1,179 @@
-2025-04-29 09:03:59.445448: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-2025-04-29 09:03:59.445560: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
-2025-04-29 09:03:59.445614: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-2025-04-29 09:03:59.458570: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+2025-05-02 08:51:52.289089: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-05-02 08:51:52.289174: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-05-02 08:51:52.289217: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-05-02 08:51:52.299561: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
 Loading project configuration... 
 Success
-2025-04-29 09:04:06.179571: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-2025-04-29 09:04:06.179668: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
-2025-04-29 09:04:06.179717: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-2025-04-29 09:04:06.196455: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+2025-05-02 08:51:56.216675: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+2025-05-02 08:51:56.216726: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+2025-05-02 08:51:56.216763: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+2025-05-02 08:51:56.225629: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
 To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-2025-04-29 09:04:17.103170: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:06:00.0, compute capability: 7.0
-2025-04-29 09:04:17.117791: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 31141 MB memory:  -> device: 1, name: Tesla V100-SXM2-32GB, pci bus id: 0000:07:00.0, compute capability: 7.0
-2025-04-29 09:04:17.132163: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 31141 MB memory:  -> device: 2, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
-2025-04-29 09:04:17.148264: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 31141 MB memory:  -> device: 3, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0b:00.0, compute capability: 7.0
-2025-04-29 09:04:17.168284: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 31141 MB memory:  -> device: 4, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0
-2025-04-29 09:04:17.188303: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 31141 MB memory:  -> device: 5, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
-2025-04-29 09:04:17.208023: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 31141 MB memory:  -> device: 6, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
-2025-04-29 09:04:17.229298: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 31141 MB memory:  -> device: 7, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
-[36m(pid=13961)[0m 2025-04-29 09:06:30.277682: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
-[36m(pid=13961)[0m 2025-04-29 09:06:30.277772: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
-[36m(pid=13961)[0m 2025-04-29 09:06:30.277830: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
-[36m(pid=13961)[0m 2025-04-29 09:06:30.319508: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
-[36m(pid=13961)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
-[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=5, no round_timeout
+2025-05-02 08:53:12.565927: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 31141 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:06:00.0, compute capability: 7.0
+2025-05-02 08:53:12.567053: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:1 with 31141 MB memory:  -> device: 1, name: Tesla V100-SXM2-32GB, pci bus id: 0000:07:00.0, compute capability: 7.0
+2025-05-02 08:53:12.568370: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:2 with 31141 MB memory:  -> device: 2, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0a:00.0, compute capability: 7.0
+2025-05-02 08:53:12.569322: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:3 with 31141 MB memory:  -> device: 3, name: Tesla V100-SXM2-32GB, pci bus id: 0000:0b:00.0, compute capability: 7.0
+2025-05-02 08:53:12.570321: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:4 with 31141 MB memory:  -> device: 4, name: Tesla V100-SXM2-32GB, pci bus id: 0000:85:00.0, compute capability: 7.0
+2025-05-02 08:53:12.571310: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:5 with 31141 MB memory:  -> device: 5, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
+2025-05-02 08:53:12.572403: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:6 with 31141 MB memory:  -> device: 6, name: Tesla V100-SXM2-32GB, pci bus id: 0000:89:00.0, compute capability: 7.0
+2025-05-02 08:53:12.573496: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:7 with 31141 MB memory:  -> device: 7, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
+[36m(pid=287199)[0m 2025-05-02 08:53:14.607243: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered
+[36m(pid=287199)[0m 2025-05-02 08:53:14.607307: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered
+[36m(pid=287199)[0m 2025-05-02 08:53:14.607353: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered
+[36m(pid=287199)[0m 2025-05-02 08:53:14.619023: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+[36m(pid=287199)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+[92mINFO [0m:      Starting Flower ServerApp, config: num_rounds=8, no round_timeout
 [92mINFO [0m:      
 [92mINFO [0m:      [INIT]
 [92mINFO [0m:      Using initial global parameters provided by strategy
 [92mINFO [0m:      Starting evaluation of initial global parameters
-2025-04-29 09:10:15.513833: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7f2dbec7bde0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-2025-04-29 09:10:15.513962: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.513984: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (1): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.513999: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (2): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.514015: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (3): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.514029: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (4): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.514046: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (5): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.514060: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (6): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.514075: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (7): Tesla V100-SXM2-32GB, Compute Capability 7.0
-2025-04-29 09:10:15.607016: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-2025-04-29 09:10:16.069868: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-2025-04-29 09:10:24.002811: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-[92mINFO [0m:      initial parameters (loss, other metrics): 4.463191032409668, {'cen_accuracy': 0.011185185052454472}
+2025-05-02 08:54:35.418321: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x7fd5ff7fb340 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+2025-05-02 08:54:35.418368: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418395: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (1): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418404: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (2): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418432: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (3): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418456: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (4): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418482: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (5): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418491: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (6): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.418526: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (7): Tesla V100-SXM2-32GB, Compute Capability 7.0
+2025-05-02 08:54:35.468419: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+2025-05-02 08:54:35.740661: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+2025-05-02 08:54:40.093735: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[92mINFO [0m:      initial parameters (loss, other metrics): 4.60970401763916, {'cen_accuracy': 0.009999999776482582}
 [92mINFO [0m:      
 [92mINFO [0m:      [ROUND 1]
-[92mINFO [0m:      configure_fit: strategy sampled 6 clients (out of 6)
-[36m(ClientAppActor pid=13972)[0m 2025-04-29 09:17:33.429115: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30817 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0
-[36m(pid=13965)[0m 2025-04-29 09:06:30.871816: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered[32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
-[36m(pid=13965)[0m 2025-04-29 09:06:30.871888: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered[32m [repeated 7x across cluster][0m
-[36m(pid=13965)[0m 2025-04-29 09:06:30.871949: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered[32m [repeated 7x across cluster][0m
-[36m(pid=13965)[0m 2025-04-29 09:06:30.911714: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.[32m [repeated 7x across cluster][0m
-[36m(pid=13965)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.[32m [repeated 7x across cluster][0m
-[36m(ClientAppActor pid=13972)[0m 2025-04-29 09:22:05.755708: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xbe251b0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-[36m(ClientAppActor pid=13972)[0m 2025-04-29 09:22:05.755803: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-[36m(ClientAppActor pid=13969)[0m 2025-04-29 09:17:34.984398: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30817 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0[32m [repeated 5x across cluster][0m
-[36m(ClientAppActor pid=13972)[0m 2025-04-29 09:22:06.779000: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-[36m(ClientAppActor pid=13972)[0m 2025-04-29 09:22:09.888871: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-[36m(ClientAppActor pid=13970)[0m 2025-04-29 09:22:22.019591: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xb95a850 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-[36m(ClientAppActor pid=13970)[0m 2025-04-29 09:22:22.019706: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-[36m(ClientAppActor pid=13970)[0m 2025-04-29 09:22:23.082544: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-[36m(ClientAppActor pid=13970)[0m 2025-04-29 09:22:26.789692: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-[36m(ClientAppActor pid=13965)[0m 2025-04-29 09:22:27.131656: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xd04cd80 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-[36m(ClientAppActor pid=13965)[0m 2025-04-29 09:22:27.131755: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-[36m(ClientAppActor pid=13967)[0m 2025-04-29 09:22:28.214313: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-[36m(ClientAppActor pid=13965)[0m 2025-04-29 09:22:28.204138: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-[36m(ClientAppActor pid=13967)[0m 2025-04-29 09:22:32.254841: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-[36m(ClientAppActor pid=13967)[0m 2025-04-29 09:22:27.915596: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xbf5d820 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-[36m(ClientAppActor pid=13967)[0m 2025-04-29 09:22:27.915689: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-[36m(ClientAppActor pid=13965)[0m 2025-04-29 09:22:36.168584: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-[36m(ClientAppActor pid=13968)[0m 2025-04-29 09:22:38.913686: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xb6ff3a0 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-[36m(ClientAppActor pid=13968)[0m 2025-04-29 09:22:38.913781: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-[36m(ClientAppActor pid=13968)[0m 2025-04-29 09:22:40.613772: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-[36m(ClientAppActor pid=13968)[0m 2025-04-29 09:22:45.528262: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-[36m(ClientAppActor pid=13969)[0m 2025-04-29 09:22:45.727610: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xc273740 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
-[36m(ClientAppActor pid=13969)[0m 2025-04-29 09:22:45.727736: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
-[36m(ClientAppActor pid=13969)[0m 2025-04-29 09:22:45.943087: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
-[36m(ClientAppActor pid=13969)[0m 2025-04-29 09:22:47.826061: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
-[36m(ClientAppActor pid=13972)[0m 2025-04-29 09:23:14.736631: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-[36m(ClientAppActor pid=13967)[0m 2025-04-29 09:23:25.165221: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-[36m(ClientAppActor pid=13970)[0m 2025-04-29 09:23:25.585550: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-[36m(ClientAppActor pid=13968)[0m 2025-04-29 09:23:40.464619: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.[32m [repeated 2x across cluster][0m
-[36m(ClientAppActor pid=13972)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
-[36m(ClientAppActor pid=13972)[0m   saving_api.save_model(
-[36m(ClientAppActor pid=13969)[0m 2025-04-29 09:23:44.798476: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
-[36m(ClientAppActor pid=13970)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
-[36m(ClientAppActor pid=13970)[0m   saving_api.save_model(
-[36m(ClientAppActor pid=13965)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
-[36m(ClientAppActor pid=13965)[0m   saving_api.save_model(
-[36m(ClientAppActor pid=13969)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.[32m [repeated 3x across cluster][0m
-[36m(ClientAppActor pid=13969)[0m   saving_api.save_model([32m [repeated 3x across cluster][0m
-[92mINFO [0m:      aggregate_fit: received 6 results and 0 failures
-[92mINFO [0m:      fit progress: (1, 4.646732807159424, {'cen_accuracy': 0.013481481932103634}, 1358.3707959502935)
-[92mINFO [0m:      configure_evaluate: strategy sampled 6 clients (out of 6)
-
-Aborted.
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[36m(ClientAppActor pid=287202)[0m 2025-05-02 08:56:48.023181: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30833 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:86:00.0, compute capability: 7.0
+[36m(pid=287202)[0m 2025-05-02 08:53:14.636089: E tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:9342] Unable to register cuDNN factory: Attempting to register factory for plugin cuDNN when one has already been registered[32m [repeated 7x across cluster] (Ray deduplicates logs by default. Set RAY_DEDUP_LOGS=0 to disable log deduplication, or see https://docs.ray.io/en/master/ray-observability/user-guides/configure-logging.html#log-deduplication for more options.)[0m
+[36m(pid=287202)[0m 2025-05-02 08:53:14.636138: E tensorflow/compiler/xla/stream_executor/cuda/cuda_fft.cc:609] Unable to register cuFFT factory: Attempting to register factory for plugin cuFFT when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=287202)[0m 2025-05-02 08:53:14.636185: E tensorflow/compiler/xla/stream_executor/cuda/cuda_blas.cc:1518] Unable to register cuBLAS factory: Attempting to register factory for plugin cuBLAS when one has already been registered[32m [repeated 7x across cluster][0m
+[36m(pid=287202)[0m 2025-05-02 08:53:14.647457: I tensorflow/core/platform/cpu_feature_guard.cc:182] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.[32m [repeated 7x across cluster][0m
+[36m(pid=287202)[0m To enable the following instructions: AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.[32m [repeated 7x across cluster][0m
+[36m(ClientAppActor pid=287202)[0m 2025-05-02 08:57:04.953405: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0xa0f8320 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:
+[36m(ClientAppActor pid=287202)[0m 2025-05-02 08:57:04.953458: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0
+[36m(ClientAppActor pid=287204)[0m 2025-05-02 08:56:48.479885: I tensorflow/core/common_runtime/gpu/gpu_device.cc:1886] Created device /job:localhost/replica:0/task:0/device:GPU:0 with 30833 MB memory:  -> device: 0, name: Tesla V100-SXM2-32GB, pci bus id: 0000:8a:00.0, compute capability: 7.0[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=287204)[0m 2025-05-02 08:57:05.010246: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.
+[36m(ClientAppActor pid=287202)[0m 2025-05-02 08:57:05.337466: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906
+[36m(ClientAppActor pid=287202)[0m 2025-05-02 08:57:11.436098: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.
+[36m(ClientAppActor pid=287203)[0m 2025-05-02 08:57:05.463337: I tensorflow/compiler/xla/service/service.cc:168] XLA service 0x9cf7410 initialized for platform CUDA (this does not guarantee that XLA will be used). Devices:[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=287203)[0m 2025-05-02 08:57:05.463391: I tensorflow/compiler/xla/service/service.cc:176]   StreamExecutor device (0): Tesla V100-SXM2-32GB, Compute Capability 7.0[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=287203)[0m 2025-05-02 08:57:05.509870: I tensorflow/compiler/mlir/tensorflow/utils/dump_mlir_util.cc:269] disabling MLIR crash reproducer, set env var `MLIR_CRASH_REPRODUCER_DIRECTORY` to enable.[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=287203)[0m 2025-05-02 08:57:05.860750: I tensorflow/compiler/xla/stream_executor/cuda/cuda_dnn.cc:442] Loaded cuDNN version 8906[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=287204)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.
+[36m(ClientAppActor pid=287204)[0m   saving_api.save_model(
+[36m(ClientAppActor pid=287203)[0m 2025-05-02 08:57:11.983095: I ./tensorflow/compiler/jit/device_compiler.h:186] Compiled cluster using XLA!  This line is logged at most once for the lifetime of the process.[32m [repeated 3x across cluster][0m
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (1, 2.989055871963501, {'cen_accuracy': 0.2616296410560608}, 291.6978592276573)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 2]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (2, 2.3862578868865967, {'cen_accuracy': 0.40607407689094543}, 470.6042837947607)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 3]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (3, 2.2199044227600098, {'cen_accuracy': 0.4420740604400635}, 661.5285912826657)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 4]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (4, 1.9297816753387451, {'cen_accuracy': 0.5485925674438477}, 842.8032320141792)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 5]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (5, 1.8976309299468994, {'cen_accuracy': 0.5549629926681519}, 1028.5840861201286)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 6]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (6, 1.9059501886367798, {'cen_accuracy': 0.5529629588127136}, 1220.2322046682239)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 7]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (7, 1.8465700149536133, {'cen_accuracy': 0.564296305179596}, 1419.0761906281114)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [ROUND 8]
+[92mINFO [0m:      configure_fit: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_fit: received 4 results and 0 failures
+[92mINFO [0m:      fit progress: (8, 1.7747471332550049, {'cen_accuracy': 0.6014074087142944}, 1592.7448766753078)
+[92mINFO [0m:      configure_evaluate: strategy sampled 4 clients (out of 4)
+[92mINFO [0m:      aggregate_evaluate: received 4 results and 0 failures
+[92mINFO [0m:      
+[92mINFO [0m:      [SUMMARY]
+[92mINFO [0m:      Run finished 8 round(s) in 1616.19s
+[92mINFO [0m:      	History (loss, distributed):
+[92mINFO [0m:      		round 1: 2.927290201187134
+[92mINFO [0m:      		round 2: 2.2726403176784515
+[92mINFO [0m:      		round 3: 2.061263531446457
+[92mINFO [0m:      		round 4: 1.7316618263721466
+[92mINFO [0m:      		round 5: 1.664912611246109
+[92mINFO [0m:      		round 6: 1.651571363210678
+[92mINFO [0m:      		round 7: 1.582204282283783
+[92mINFO [0m:      		round 8: 1.4931325018405914
+[92mINFO [0m:      	History (loss, centralized):
+[92mINFO [0m:      		round 0: 4.60970401763916
+[92mINFO [0m:      		round 1: 2.989055871963501
+[92mINFO [0m:      		round 2: 2.3862578868865967
+[92mINFO [0m:      		round 3: 2.2199044227600098
+[92mINFO [0m:      		round 4: 1.9297816753387451
+[92mINFO [0m:      		round 5: 1.8976309299468994
+[92mINFO [0m:      		round 6: 1.9059501886367798
+[92mINFO [0m:      		round 7: 1.8465700149536133
+[92mINFO [0m:      		round 8: 1.7747471332550049
+[92mINFO [0m:      	History (metrics, distributed, fit):
+[92mINFO [0m:      	{'loss': [(1, 0.05812839651480317),
+[92mINFO [0m:      	          (2, 0.05333180818706751),
+[92mINFO [0m:      	          (3, 0.05646167229861021),
+[92mINFO [0m:      	          (4, 0.05316070094704628),
+[92mINFO [0m:      	          (5, 0.05215389933437109),
+[92mINFO [0m:      	          (6, 0.04961173888295889),
+[92mINFO [0m:      	          (7, 0.03807612042874098),
+[92mINFO [0m:      	          (8, 0.04447772493585944)]}
+[92mINFO [0m:      	History (metrics, distributed, evaluate):
+[92mINFO [0m:      	{'accuracy': [(1, 0.2670537009835243),
+[92mINFO [0m:      	              (2, 0.42491084337234497),
+[92mINFO [0m:      	              (3, 0.4825456216931343),
+[92mINFO [0m:      	              (4, 0.607003815472126),
+[92mINFO [0m:      	              (5, 0.6252941489219666),
+[92mINFO [0m:      	              (6, 0.6239631175994873),
+[92mINFO [0m:      	              (7, 0.6466447114944458),
+[92mINFO [0m:      	              (8, 0.688192754983902)]}
+[92mINFO [0m:      	History (metrics, centralized):
+[92mINFO [0m:      	{'cen_accuracy': [(0, 0.009999999776482582),
+[92mINFO [0m:      	                  (1, 0.2616296410560608),
+[92mINFO [0m:      	                  (2, 0.40607407689094543),
+[92mINFO [0m:      	                  (3, 0.4420740604400635),
+[92mINFO [0m:      	                  (4, 0.5485925674438477),
+[92mINFO [0m:      	                  (5, 0.5549629926681519),
+[92mINFO [0m:      	                  (6, 0.5529629588127136),
+[92mINFO [0m:      	                  (7, 0.564296305179596),
+[92mINFO [0m:      	                  (8, 0.6014074087142944)]}
+[92mINFO [0m:      
+[36m(ClientAppActor pid=287201)[0m /workspace/axolotl/flowerproject/flenv/lib/python3.10/site-packages/keras/src/engine/training.py:3079: UserWarning: You are saving your model as an HDF5 file via `model.save()`. This file format is considered legacy. We recommend using instead the native Keras format, e.g. `model.save('my_model.keras')`.[32m [repeated 3x across cluster][0m
+[36m(ClientAppActor pid=287201)[0m   saving_api.save_model([32m [repeated 3x across cluster][0m
+Server Round 1: Learning Rate = 0.001
+Server Round 2: Learning Rate = 0.001
+Server Round 3: Learning Rate = 0.001
+Server Round 4: Learning Rate = 0.001
+Server Round 5: Learning Rate = 0.001
+Server Round 6: Learning Rate = 0.001
+Server Round 7: Learning Rate = 0.001
+Server Round 8: Learning Rate = 0.001

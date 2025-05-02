@@ -23,10 +23,10 @@ for gpu in gpus:
 os.environ["TF_CPP_MIN_LOG_LEVEL"] = "3"
 
 def load_model():
-    with open("./models/model-squeezeold.json", "r") as json_file:
+    with open("./models/model-mobilenetv3.json", "r") as json_file:
         json_model = json_file.read()
     model = model_from_json(json_model)  # Reconstruct model
-    model.load_weights("./models/model-squeezeold.h5")  # Load weights
+    model.load_weights("./models/model-mobilenetv3.h5")  # Load weights
     model.compile(
         optimizer=tf.keras.optimizers.Adam(learning_rate=0.001),
         loss="sparse_categorical_crossentropy",
@@ -45,8 +45,8 @@ def load_and_preprocess_image(image, label):
 
 
 # Load the federated dataset once, globally
-fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
-
+#fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset_large")
+fds = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/vision_final")
 def load_data(partition_id, num_partitions):
     """Load partitioned dataset for federated learning."""
     global fds
@@ -66,11 +66,11 @@ def load_data(partition_id, num_partitions):
     
     # Create TF datasets with the updated batch size (64) and enable caching and prefetching
     train_ds = partition_split["train"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=32,  # Reduced batch size for smaller model
+        columns="image", label_cols="label", batch_size=64,  # Reduced batch size for smaller model
         shuffle=True
     )
     test_ds = partition_split["test"].to_tf_dataset(
-        columns="image", label_cols="label", batch_size=32,
+        columns="image", label_cols="label", batch_size=64,
         shuffle=True
     )
 

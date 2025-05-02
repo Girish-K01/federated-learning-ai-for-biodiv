@@ -3,7 +3,7 @@
 from typing import List, Tuple
 from flwr.common import Context, ndarrays_to_parameters, Metrics
 from flwr.server import ServerApp, ServerAppComponents, ServerConfig
-from flwr.server.strategy import FedProx
+from flwr.server.strategy import FedAvg
 from datasets import load_dataset
 import tensorflow as tf
 from fedproxapp.task import load_model, load_and_preprocess_image
@@ -87,7 +87,7 @@ def server_fn(context: Context):
     parameters = ndarrays_to_parameters(load_model().get_weights())
 
     # Load test data for evaluation
-    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/specto_dataset")
+    all_data_v = load_dataset("imagefolder", data_dir="/workspace/axolotl/flowerproject/vision_final")
     test_data = all_data_v["test"]
     test_data.set_format("numpy")
     test_ds_v = test_data.to_tf_dataset(
@@ -97,7 +97,7 @@ def server_fn(context: Context):
     test_ds_v = test_ds_v.cache().prefetch(buffer_size=tf.data.AUTOTUNE)
 
     # Define federated strategy with updated functions
-    strategy = FedProx(
+    strategy = FedAvg(
         fraction_fit=1.0,
         fraction_evaluate=1.0,
         min_available_clients=2,
@@ -107,7 +107,6 @@ def server_fn(context: Context):
         on_evaluate_config_fn=on_evaluate_config,
         fit_metrics_aggregation_fn=fit_metrics_aggregation_fn,  # Activate fit metrics aggregation
         evaluate_fn=get_evaluate_fn(test_ds_v),
-        proximal_mu = 0.1
     )
     config = ServerConfig(num_rounds=num_rounds)
     return ServerAppComponents(strategy=strategy, config=config)
