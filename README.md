@@ -468,7 +468,16 @@ The framework logs key metrics per round:
 **Slow convergence**: Adjust learning rate schedule or increase local epochs
 **High overfitting gap**: Consider non-IID partitioning or model regularization
 
+## Datasets
+
+Vision: https://lila.science/datasets/wcscameratraps/ (WCS CAMERA TRAPS - CONTAINS A LOT OF IMAGES FOR THE PURPOSES OF THE EXPERIMENT WE TOOK 62.5k images divided between 82 classes)
+Audio: https://www.kaggle.com/datasets/irmiot22/fsc22-dataset ( for the purposes of the experiment was cleaned, converted to spectrograms and augmented - 18.02K images)
+
+Modified and Cleaned datasets are private but if there is requirement do contact
+
 ## License
+
+GNU General Public License v3.0
 
 ## Contact
 
