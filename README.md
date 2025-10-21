@@ -1,6 +1,9 @@
 # Federated Learning for Biodiversity Conservation
 
-A multimodal federated learning framework for wildlife monitoring using camera trap images and audio spectrograms. This project demonstrates how federated aggregation (FedAvg) can produce well-generalized models from locally overfitted client models while preserving data privacy.
+A multimodal federated learning framework for wildlife monitoring using camera trap images and audio spectrograms. This project demonstrates how federated aggregation (FedAvg) can produce well-generalized models from locally overfitted client models while preserving data privacy. 
+
+Note: We would like to thank the flower team for making this experiment possible. (https://github.com/adap/flower)
+Their Federated Learning framework can be found in the above link.
 
 ## Project Overview
 
