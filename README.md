@@ -271,7 +271,7 @@ Sub-2MB models are deployable on resource-constrained edge devices, though they 
 
 This is an **exploratory research project** completed within a 5-month timeline (Jan-May 2025). While results demonstrate federated learning viability for wildlife monitoring, several areas remain unexplored due to time constraints.
 
-### ✅ Completed Work
+### Completed Work
 
 - [x] End-to-end federated learning pipeline with Flower
 - [x] Multi-modal support (visual + audio)
@@ -468,9 +468,9 @@ The framework logs key metrics per round:
 **Slow convergence**: Adjust learning rate schedule or increase local epochs
 **High overfitting gap**: Consider non-IID partitioning or model regularization
 
-## 📄 License
+## License
 
-## 📧 Contact
+## Contact
 
 Email ID: girish.kulathumani@gmail.com
 
