@@ -2,7 +2,7 @@
 
 A multimodal federated learning framework for wildlife monitoring using camera trap images and audio spectrograms. This project demonstrates how federated aggregation (FedAvg) can produce well-generalized models from locally overfitted client models while preserving data privacy.
 
-## 🎯 Project Overview
+## Project Overview
 
 This project implements a privacy-preserving federated learning pipeline for biodiversity monitoring, enabling collaborative model training across distributed edge devices without centralizing sensitive wildlife data. The framework was developed and tested on NVIDIA DGX infrastructure using containerized deployment with the Flower federated learning framework.
 
@@ -30,7 +30,7 @@ This project implements a privacy-preserving federated learning pipeline for bio
 
 **Key Insight**: Despite local clients overfitting (94% local accuracy), the FedAvg aggregation process produces a more robust, generalized model (70-88% test accuracy) without accessing centralized data. This demonstrates federated learning's ability to extract generalizable patterns while maintaining data privacy.
 
-## 📊 Detailed Results
+## Detailed Results
 
 ### Audio Spectrogram Model (20 Rounds, ~83 minutes)
 
@@ -64,7 +64,7 @@ This project implements a privacy-preserving federated learning pipeline for bio
 - Accuracy maintained upward trend despite loss oscillations
 - Larger overfitting gap suggests more challenging task or suboptimal preprocessing
 
-## 🔬 Technical Insights
+## Technical Insights
 
 ### Why the Performance Gap?
 
@@ -82,7 +82,7 @@ The significant difference between distributed and centralized accuracy reveals 
 - **Tradeoff**: Small models enable edge deployment but increase overfitting risk
 - **Mitigation**: Federated aggregation provides implicit regularization
 
-## 🏗️ Architecture
+## Architecture
 
 ### System Components
 
@@ -98,7 +98,7 @@ federated-learning-pipeline/
     ├── model-mobilenetv3.h5      # Vision model weights
     └── [audio model files]       # Audio model files
 ```
-
+## Federated-learning-pipeline is a sample app name, in  this repo app names I created are - FirstApp, FedProxApp, and VisionApp, all are experimental, dealing with one of the datasets and different strategies, to run the app, go to the folder and run "flwr run ." or specify app name in flwr run in the main directory like "flwr run firstapp"
 ### Federated Learning Workflow
 
 1. **Initialization**: Server loads pretrained model and initializes global weights
@@ -118,7 +118,7 @@ federated-learning-pipeline/
 - **Local Split**: Each client's partition split 80-20 train-validation
 - **Rationale**: IID partitioning for initial exploration; non-IID left for future work
 
-## 🛠️ Technical Stack
+## Technical Stack
 
 ### Hardware
 - **Infrastructure**: NVIDIA DGX Server (remote access via VIT)
@@ -163,7 +163,7 @@ federated-learning-pipeline/
 - **Mixed Precision**: float16 for faster computation
 - **XLA**: JIT compilation for TensorFlow operations
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Docker with GPU support (nvidia-docker)
@@ -244,7 +244,7 @@ Trained models are saved to:
 ./model-bwvn.weights.h5
 ```
 
-## 📈 Key Findings
+## Key Findings
 
 ### 1. Federated Aggregation as Regularization
 
@@ -267,7 +267,7 @@ Audio model performed significantly better (87.65% vs 69.92%), suggesting:
 
 Sub-2MB models are deployable on resource-constrained edge devices, though they increase overfitting risk. Federated aggregation mitigates this limitation.
 
-## 🎯 Project Status & Limitations
+## Project Status & Limitations
 
 This is an **exploratory research project** completed within a 5-month timeline (Jan-May 2025). While results demonstrate federated learning viability for wildlife monitoring, several areas remain unexplored due to time constraints.
 
@@ -282,7 +282,7 @@ This is an **exploratory research project** completed within a 5-month timeline 
 - [x] Tiered learning rate scheduling
 - [x] Comprehensive evaluation and documentation
 
-### ⏳ Limitations & Future Directions
+### Limitations & Future Directions
 
 **Model Exploration:**
 - Only tested MobileNetV3 (vision) and basic CNN (audio)
@@ -320,7 +320,7 @@ This is an **exploratory research project** completed within a 5-month timeline 
 - Communication efficiency not optimized
 - Asynchronous federated learning not explored
 
-### 🔮 Recommended Next Steps
+### Recommended Next Steps
 
 1. **Improve Vision Model**: Experiment with preprocessing, augmentation, and alternative architectures
 2. **Test Advanced Strategies**: Implement FedProx for heterogeneous clients
@@ -329,7 +329,7 @@ This is an **exploratory research project** completed within a 5-month timeline 
 5. **Real Hardware Testing**: Deploy on actual edge devices (Raspberry Pi, Jetson Nano)
 6. **Extended Evaluation**: Test on additional biodiversity datasets
 
-## 📚 Datasets
+## Datasets
 
 ### Audio Spectrogram Classification
 - **Size**: 18,200 samples
@@ -343,7 +343,7 @@ This is an **exploratory research project** completed within a 5-month timeline 
 - **Format**: RGB images, preprocessed to 224×224
 - **Split**: 60% train, 20% val, 20% test (overall)
 
-## 🤝 Team & Acknowledgments
+## Team & Acknowledgments
 
 **Team:**
 - **Project Lead**: Led technical implementation and team coordination
@@ -361,7 +361,7 @@ This is an **exploratory research project** completed within a 5-month timeline 
 - NVIDIA for GPU computing resources
 - VIT for computational infrastructure support
 
-## 📖 Code Structure
+## Code Structure
 
 ### Core Files
 
@@ -429,7 +429,7 @@ strategy = FedAvg(
 )
 ```
 
-## 📊 Performance Analysis
+## Performance Analysis
 
 ### Why Audio Model Outperformed Vision Model
 
@@ -453,7 +453,7 @@ Both models exhibited:
 - **Aggregation fluctuations**: Temporary loss increases during weight averaging
 - **Resilient accuracy**: Maintained upward trend despite loss oscillations
 
-## 🔍 Debugging & Monitoring
+## Debugging & Monitoring
 
 ### Tracking Training Progress
 
@@ -470,11 +470,9 @@ The framework logs key metrics per round:
 
 ## 📄 License
 
-[Add your license here]
-
 ## 📧 Contact
 
-[Add your contact information]
+Email ID: girish.kulathumani@gmail.com
 
 ---
 
