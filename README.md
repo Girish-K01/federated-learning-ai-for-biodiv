@@ -1,493 +1,141 @@
-# Federated Learning for Biodiversity Conservation
+# Federated Learning for Biodiversity Monitoring
 
-A multimodal federated learning framework for wildlife monitoring using camera trap images and audio spectrograms. This project demonstrates how federated aggregation (FedAvg) can produce well-generalized models from locally overfitted client models while preserving data privacy. 
+My undergraduate final-year project (B.Tech CSE, VIT Chennai, January–May 2025). It trains small wildlife classifiers with federated learning, using [Flower](https://github.com/adap/flower) and TensorFlow, on two kinds of data: camera-trap photos and spectrograms of forest sounds. All experiments ran as Flower simulations on an NVIDIA DGX server (8× Tesla V100-32GB) provided by VIT.
 
-Note: We would like to thank the flower team for making this experiment possible. (https://github.com/adap/flower)
-Their Federated Learning framework can be found in the above link.
+> **Status, December 2026.** I reviewed this project after graduating and found that the original README overstated its results. This version replaces it with what the experiment logs actually support. It also lists the problems I found, including two forms of data leakage. The run-by-run reconstruction behind every number here is in [docs/LEDGER.md](docs/LEDGER.md).
 
-## Project Overview
+## What the project does
 
-This project implements a privacy-preserving federated learning pipeline for biodiversity monitoring, enabling collaborative model training across distributed edge devices without centralizing sensitive wildlife data. The framework was developed and tested on NVIDIA DGX infrastructure using containerized deployment with the Flower federated learning framework.
+Each experiment simulates several clients (3–6), each holding a slice of one dataset:
 
-### Key Results
+1. The server sends the current global model to every client.
+2. Each client trains it on its own data for several local epochs. Clients use early stopping and keep their best checkpoint.
+3. The server averages the clients' weights (FedAvg, or a variant) into a new global model.
+4. The server evaluates that global model on a held-out test set.
 
-**Audio Spectrogram Classification:**
-- **Centralized (Aggregated) Accuracy**: 87.65% - *the actual generalization performance*
-- **Distributed (Local) Accuracy**: 94.96% - *averaged local client accuracy (overfitted)*
-- **Model**: Lightweight CNN (<2MB)
-- **Dataset**: 18,200 spectrogram samples
+This repeats for 1–40 rounds. The camera-trap models are MobileNetV3-Small–based classifiers (82 classes in the final version), loaded from `models/`. The audio models are small CNNs (27 classes) designed in the notebooks. Their weight files are not in the repository.
 
-**Camera Trap Visual Recognition:**
-- **Centralized (Aggregated) Accuracy**: 69.92% - *the actual generalization performance*  
-- **Distributed (Local) Accuracy**: 93.82% - *averaged local client accuracy (overfitted)*
-- **Model**: MobileNetV3 (<2MB)
-- **Dataset**: 50,000 images
+## What this repository shows, and what it doesn't
 
-### Understanding the Metrics
+**It shows:**
 
-**Important Clarification:**
+- A working federated pipeline in Flower 1.15 and TensorFlow 2.14: Ray-based multi-GPU simulation, per-round server-side evaluation, a round-based learning-rate schedule, and checkpointing with early stopping on each client.
+- Two complete data pipelines:
+  - *Camera traps:* download from the WCS Camera Traps dataset, label cleaning, bounding-box crops, class balancing and resizing.
+  - *Audio:* FSC22 cleaning, spectrogram conversion and train/test splitting.
+- 24 logged federated runs from March–May 2025, reconstructed in [docs/LEDGER.md](docs/LEDGER.md). They include the FedAvg, FedAvgM and (attempted) FedProx strategies, four camera-trap dataset versions and two audio dataset versions.
 
-- **Distributed Accuracy** (~94%): The averaged accuracy of individual client models trained on small data partitions. Due to the lightweight model constraints (<2MB) and limited local data, these models significantly overfit to their local datasets.
+**It does not show:**
 
-- **Centralized/Aggregated Accuracy** (~70-88%): The accuracy of the **global model whose weights are aggregated via FedAvg**. This model is never directly trained - its weights are the result of federated averaging across client updates. This represents the **true generalization performance** and demonstrates the implicit regularization effect of federated aggregation.
+- That FedAvg "regularizes" overfitted client models. The original README claimed this from the gap between client-side and server-side accuracy. That gap comes from how the client metric was computed (see [Known issues](#known-issues)), so the claim is withdrawn.
+- That any strategy beat another. Each comparison is a single run, and the FedProx run probably wasn't FedProx (see below).
+- How well the models generalize to new recordings or new camera locations. The test splits were not built to measure that.
 
-**Key Insight**: Despite local clients overfitting (94% local accuracy), the FedAvg aggregation process produces a more robust, generalized model (70-88% test accuracy) without accessing centralized data. This demonstrates federated learning's ability to extract generalizable patterns while maintaining data privacy.
+## Results
 
-## Detailed Results
+All figures are the accuracy of the aggregated global model on the server's held-out test split, at the last round. The test-set sizes are recovered exactly from the logs. Totals assume the 80/20 split used by the dataset scripts.
 
-### Audio Spectrogram Model (20 Rounds, ~83 minutes)
+| Data | Test set (total) | Strategy | Clients | Rounds | Accuracy | Log | Caveat |
+|---|---|---|---|---|---|---|---|
+| FSC22 audio spectrograms, 27 classes | 1,215 (~6.1k) | FedAvg | 3 | 20 | 87.65% | [`outputtestasnf1.log`](output_logs/outputtestasnf1.log) | Likely inflated: augmented copies of the same recording appear in both train and test |
+| FSC22 audio spectrograms, larger augmented set | 3,645 (~18.2k) | FedAvg, SqueezeNet model | 4 | 30 | 30.8% | [`squeezenetaudio1.log`](output_logs/squeezenetaudio1.log) | Different model from the run above |
+| Camera traps | 2,769 (~13.8k) | FedAvg | 3 | 30 | 69.92% | [`outputtestvsnf2.log`](output_logs/outputtestvsnf2.log) | Possible near-duplicate frames across the split |
+| Camera traps (same data and start) | 2,769 (~13.8k) | "FedProx" | 3 | 30 | 70.53% | [`outputtestvsnfprox3.log`](output_logs/outputtestvsnfprox3.log) | Probably FedAvg in practice; single run |
+| Camera traps | 9,960 (~50k) | FedAvg | 6 | 40 | 56.2% | [`visionnewdataset3.log`](output_logs/visionnewdataset3.log) | |
+| Camera traps, final dataset version | 13,500 (~67.5k) | FedAvg | 4 | 8 | 60.1% | [`newvision.log`](output_logs/newvision.log) | Short run, never extended |
 
-| Metric | Value | Details |
-|--------|-------|---------|
-| **Final Centralized Accuracy** | **87.65%** | Global aggregated model (true performance) |
-| Final Distributed Accuracy | 94.96% | Averaged local client accuracy (overfitted) |
-| Initial Centralized Loss | 3.69 | Round 0 |
-| Final Centralized Loss | 0.40 | Round 20 |
-| Loss Reduction | 89.2% | Over 20 rounds |
-| Performance Gap | 7.31% | Distributed - Centralized (overfitting gap) |
+The larger camera-trap sets scored lower than the ~13.8k set. They are harder and closer to the real task, so their numbers are probably the more representative ones.
 
-**Training Characteristics:**
-- Consistent convergence with some fluctuations (rounds 7-8, 12-13, 15-16)
-- Rapid early improvement (rounds 1-10)
-- Gradual refinement in later rounds (11-20)
+### Corrections to the previous README
 
-### Camera Trap Visual Model (30 Rounds, ~4.58 hours)
+| Previously claimed | What the logs show |
+|---|---|
+| Audio: 87.65% on 18,200 samples | The 87.65% run used the ~6,075-sample set. The only run on the 18.2k set reached 30.8%. |
+| Vision: 69.92% on 50,000 images | The 69.92% run used a ~13.8k-image set. Runs on the ~50k set reached about 56%. |
+| "Distributed accuracy" of 94.96% (audio) and 93.82% (vision), described as overfitted local models | It measures the *global* model on client validation data that leaks into training (see below). It is not a valid metric and is no longer reported. |
+| 5 clients | Both headline runs used 3 clients. |
+| Tiered learning-rate decay in the headline runs | Not recorded in either log. It first appears in a log on 28 March, after both. |
+| Only FedAvg tested | FedAvgM (`server_momentum=0.75`) and an attempted FedProx were also run. |
+| Models under 2 MB | The weight files in `models/` are 3.2–4.8 MB. |
 
-| Metric | Value | Details |
-|--------|-------|---------|
-| **Final Centralized Accuracy** | **69.92%** | Global aggregated model (true performance) |
-| Final Distributed Accuracy | 93.82% | Averaged local client accuracy (overfitted) |
-| Initial Centralized Loss | 5.68 | Round 0 |
-| Final Centralized Loss | 1.52 | Round 30 |
-| Loss Reduction | 73.3% | Over 30 rounds |
-| Performance Gap | 23.9% | Distributed - Centralized (overfitting gap) |
+## Known issues
 
-**Training Characteristics:**
-- Notable fluctuations during aggregation (rounds 6-7, 8-9, 11-12, 18-19, 23-24, 25-26, 27-30)
-- Accuracy maintained upward trend despite loss oscillations
-- Larger overfitting gap suggests more challenging task or suboptimal preprocessing
+1. **The client-side accuracy metric leaks.** Each client re-splits its data into train and validation every round with no fixed seed, because Flower rebuilds clients each round and `train_test_split` is unseeded. Data that was validation in one round becomes training data in the next. The logs show the expected signature: client accuracy starts close to test accuracy and pulls ahead by 20+ points over 10–15 rounds.
+2. **The audio test split leaks.** [`directoryconvaudio.py`](essential_scripts/dataset_conv_scripts/directoryconvaudio.py) splits individual spectrograms at random. The datasets hold several augmented spectrograms per original FSC22 clip (3 per clip in the ~6.1k set, 9 in the ~18.2k set), so variants of the same recording land on both sides. The fix is to split by original clip ID.
+3. **The camera-trap test split may leak.** Images were split at random. Exact duplicates were removed, but camera traps capture bursts of near-identical frames, which can end up in both train and test. The fix is to split by sequence or camera location.
+4. **Configurations weren't recorded.** I changed models, strategies and hyperparameters in place between runs, and the logs don't store them. Strategy and model per run are inferred from git history and log names where possible. Every result is a single run with one seed.
+5. **No baselines.** There is no centralized-training baseline and no local-only baseline, so these results can't say how much federation costs or gains.
+6. **Unexplained divergence.** One audio run ([`sample3.log`](output_logs/sample3.log)) hit NaN loss for 21 rounds and then recovered, which plain weight averaging can't do. The cause is unknown.
+7. **Code state:**
+   - The three apps are near-copies of each other.
+   - Dataset paths are hard-coded to the DGX (`/workspace/axolotl/flowerproject/...`).
+   - The datasets load at import time.
+   - `fedproxapp` is unfinished, and its `FedProx` server never had the client-side proximal term, so it reduces to FedAvg ([details](fedproxapp/README.md)).
+   - The audio model files are not in the repository.
 
-## Technical Insights
+## Repository layout
 
-### Why the Performance Gap?
-
-The significant difference between distributed and centralized accuracy reveals important federated learning dynamics:
-
-1. **Local Overfitting**: Lightweight models (<2MB) trained on small data partitions naturally overfit
-2. **Implicit Regularization**: FedAvg aggregation acts as a regularizer, averaging out overfitted patterns
-3. **Generalization Through Aggregation**: The global model learns robust features common across partitions
-4. **Privacy-Accuracy Tradeoff**: Achieved 70-88% generalized accuracy without centralizing data
-
-### Model Architecture Constraints
-
-- **Size Limit**: <2MB for edge deployment feasibility
-- **Architecture**: MobileNetV3 (vision), Lightweight CNN (audio)
-- **Tradeoff**: Small models enable edge deployment but increase overfitting risk
-- **Mitigation**: Federated aggregation provides implicit regularization
-
-## Architecture
-
-### System Components
-
+```text
+firstapp/                 First Flower app (camera traps, FedAvg); template for the others
+visionapp/                Final camera-trap app: firstapp + OpenCV day/night preprocessing
+fedproxapp/               Unfinished FedProx attempt (see its README)
+models/                   Model architectures (.json) and initial weights (.h5) for the vision apps
+model-bwvn.weights.h5     Global weights saved by the last run executed; which run is not recorded
+output_logs/              Raw logs of the federated runs (see docs/LEDGER.md)
+docs/LEDGER.md            Reconstruction of every run: data, setup, results, caveats
+essential_scripts/
+  dataset_conv_scripts/   Dataset download, cleaning, augmentation, spectrogram conversion, splitting
+  ipynb_files/            Notebooks used to design and test the models
+  fsctrainingnew.ipynb    Centralized training notebook for the audio CNN
+  file_copies/            Earlier versions of task/server/client files, kept as a record
+  client_app.py, server_app.py   Working copies of the app files
+  setup_nccl.sh           NCCL / XLA environment variables used on the DGX
 ```
-federated-learning-pipeline/
-├── client.py              # Local training on partitioned datasets
-├── server.py              # Orchestrates FL, manages FedAvg aggregation
-├── task.py                # Model loading, data partitioning, preprocessing
-├── pyproject.toml         # Configuration and dependency management
-├── Dockerfile             # Containerized environment
-└── models/
-    ├── model-mobilenetv3.json    # Vision model architecture
-    ├── model-mobilenetv3.h5      # Vision model weights
-    └── [audio model files]       # Audio model files
-```
-## Federated-learning-pipeline is a sample app name, in  this repo app names I created are - FirstApp, FedProxApp, and VisionApp, all are experimental, dealing with one of the datasets and different strategies, to run the app, go to the folder and run "flwr run ." or specify app name in flwr run in the main directory like "flwr run firstapp"
-### Federated Learning Workflow
 
-1. **Initialization**: Server loads pretrained model and initializes global weights
-2. **Client Selection**: Server selects clients for training round
-3. **Local Training**: 
-   - Each client receives global model weights
-   - Trains on local IID partition (80% train, 20% validation)
-   - Uses callbacks: ModelCheckpoint, EarlyStopping, ReduceLROnPlateau
-4. **Weight Aggregation**: Server aggregates client weights using FedAvg
-5. **Global Evaluation**: Aggregated model evaluated on central test set (20% of total data)
-6. **Iteration**: Repeat for configured rounds with tiered learning rate decay
+## Running the code
 
-### Data Partitioning Strategy
-
-- **Overall Split**: 60% train, 20% validation, 20% test
-- **Client Partitioning**: IID (Independent and Identically Distributed)
-- **Local Split**: Each client's partition split 80-20 train-validation
-- **Rationale**: IID partitioning for initial exploration; non-IID left for future work
-
-## Technical Stack
-
-### Hardware
-- **Infrastructure**: NVIDIA DGX Server (remote access via VIT)
-- **GPU**: NVIDIA Tesla V100 (32GB)
-  - 5,120 Tensor Cores for mixed precision training
-  - 40,960 CUDA Cores
-  - NVLink for multi-GPU communication
-- **CPU**: Dual Intel Xeon processors
-- **Memory**: 64GB allocated RAM
-- **Storage**: Persistent SSD storage
-
-### Software Environment
-- **Python**: 3.10
-- **Federated Learning**: Flower (flwr), TensorFlow Federated
-- **Deep Learning**: TensorFlow 2.14 with mixed precision (mixed_float16)
-- **Optimization**: CUDA 11.8, cuDNN 8.x, XLA JIT compilation
-- **Containerization**: Docker
-- **Data Processing**: Hugging Face Datasets, flwr_datasets
-
-### Training Configuration
-
-**Audio Model:**
-- Rounds: 20
-- Local Epochs: 15 per round
-- Batch Size: 64
-- Clients: 5 (GPU simulation mode)
-- Strategy: FedAvg
-- Learning Rate: Tiered decay (0.001 → 0.0005 → 0.00025)
-
-**Vision Model:**
-- Rounds: 30
-- Local Epochs: 15 per round  
-- Batch Size: 64
-- Clients: 5 (GPU simulation mode)
-- Strategy: FedAvg
-- Learning Rate: Tiered decay (0.001 → 0.0005 → 0.00025)
-
-### Callbacks and Optimization
-- **ModelCheckpoint**: Save best model based on validation accuracy
-- **EarlyStopping**: Stop if validation accuracy plateaus (patience=5)
-- **ReduceLROnPlateau**: Reduce learning rate by 0.5 if no improvement
-- **Mixed Precision**: float16 for faster computation
-- **XLA**: JIT compilation for TensorFlow operations
-
-## Getting Started
-
-### Prerequisites
-- Docker with GPU support (nvidia-docker)
-- NVIDIA GPU with CUDA 11.8 support
-- Python 3.10+
-- Sufficient storage for datasets
-
-### Installation
+The code targets the original environment: Linux, Python 3.10, CUDA 11.8 and GPUs. `requirements.txt` is a full freeze of that environment, including CUDA-specific PyTorch builds that the apps don't use. The core dependencies are listed in each app's `pyproject.toml`.
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd federated-learning-biodiversity
-
-# Build Docker container
-docker build -t federated-learning .
-
-# Run container with GPU access
-docker run --gpus all -v $(pwd):/workspace -it federated-learning
+pip install -r requirements.txt
+# run from the repository root so ./models/ resolves
+flwr run visionapp                    # default federation: gpu-simulation (1 GPU per client)
+flwr run visionapp local-simulation   # CPU fallback
 ```
 
-### Dataset Preparation
-
-Place your datasets in the appropriate directories:
-```bash
-# Audio spectrograms
-/workspace/specto_dataset_large/
-
-# Camera trap images
-/workspace/vision_final/
-```
-
-Datasets should follow ImageFolder structure:
-```
-dataset/
-├── train/
-│   ├── class1/
-│   ├── class2/
-│   └── ...
-└── test/
-    ├── class1/
-    ├── class2/
-    └── ...
-```
-
-### Configuration
-
-Edit `pyproject.toml` to adjust parameters:
-
-```toml
-[tool.flwr.federations.local-simulation]
-options.num-server-rounds = 20
-options.local-epochs = 15
-options.batch-size = 64
-options.num-supernodes = 5
-```
-
-### Running Experiments
-
-```bash
-# Start federated learning simulation
-flwr run .
-
-# Monitor training in real-time
-# Server logs will show centralized accuracy per round
-# Client logs will show local training progress
-```
-
-### Model Outputs
-
-Trained models are saved to:
-```bash
-# Client best models (per round)
-./runtime_models/runtime_model_saves_audio/client_{id}_best_model{round}.h5
-./runtime_models/runtime_model_saves_vision/client_{id}_best_model{round}.h5
-
-# Final aggregated global model weights
-./model-bwvn.weights.h5
-```
-
-## Key Findings
-
-### 1. Federated Aggregation as Regularization
-
-The 7-24% gap between distributed and centralized accuracy demonstrates FedAvg's implicit regularization effect. Local models overfit to small partitions, but aggregation extracts generalizable patterns.
-
-### 2. Privacy-Preserved Generalization
-
-Achieved 70-88% generalization accuracy without centralizing sensitive wildlife data:
-- **Audio**: 87.65% (competitive performance)
-- **Vision**: 69.92% (room for improvement)
-
-### 3. Model-Dataset Alignment
-
-Audio model performed significantly better (87.65% vs 69.92%), suggesting:
-- Better model architecture fit for spectrograms
-- More effective preprocessing pipeline
-- Potentially easier classification task
-
-### 4. Lightweight Models Enable Edge Deployment
-
-Sub-2MB models are deployable on resource-constrained edge devices, though they increase overfitting risk. Federated aggregation mitigates this limitation.
-
-## Project Status & Limitations
-
-This is an **exploratory research project** completed within a 5-month timeline (Jan-May 2025). While results demonstrate federated learning viability for wildlife monitoring, several areas remain unexplored due to time constraints.
-
-### Completed Work
-
-- [x] End-to-end federated learning pipeline with Flower
-- [x] Multi-modal support (visual + audio)
-- [x] Lightweight model implementations (<2MB)
-- [x] GPU-accelerated training on DGX infrastructure
-- [x] IID data partitioning
-- [x] FedAvg aggregation strategy
-- [x] Tiered learning rate scheduling
-- [x] Comprehensive evaluation and documentation
-
-### Limitations & Future Directions
-
-**Model Exploration:**
-- Only tested MobileNetV3 (vision) and basic CNN (audio)
-- Other lightweight architectures unexplored (EfficientNet-Lite, SqueezeNet variants)
-- Limited hyperparameter tuning
-
-**Federated Strategies:**
-- Only FedAvg tested
-- Advanced strategies unexplored: FedProx, FedNova, FedOpt, FedBN, Scaffold
-- No adaptive aggregation methods
-
-**Data Partitioning:**
-- Only IID partitioning tested
-- Non-IID scenarios critical for real-world deployment
-- Imbalanced data handling not explored
-
-**Preprocessing & Augmentation:**
-- Vision model preprocessing may be suboptimal (69.92% accuracy)
-- Data augmentation strategies not fully explored
-- Spectrogram generation parameters not tuned
-
-**Model Performance:**
-- Vision model (69.92%) has significant improvement potential
-- Gap suggests preprocessing or architecture mismatch
-- More experimentation needed for optimal configuration
-
-**Privacy & Security:**
-- Differential privacy not implemented
-- Secure aggregation not tested
-- Privacy-utility tradeoffs not analyzed
-
-**Real-World Deployment:**
-- Tested only in simulation environment
-- Edge device deployment not validated
-- Communication efficiency not optimized
-- Asynchronous federated learning not explored
-
-### Recommended Next Steps
-
-1. **Improve Vision Model**: Experiment with preprocessing, augmentation, and alternative architectures
-2. **Test Advanced Strategies**: Implement FedProx for heterogeneous clients
-3. **Non-IID Experiments**: Simulate real-world data distribution scenarios
-4. **Differential Privacy**: Add privacy guarantees with DP-SGD
-5. **Real Hardware Testing**: Deploy on actual edge devices (Raspberry Pi, Jetson Nano)
-6. **Extended Evaluation**: Test on additional biodiversity datasets
+Before running, point the hard-coded `data_dir` paths in the app's `task.py` and `server_app.py` at a local copy of the data in Hugging Face `imagefolder` layout (`train/<class>/`, `test/<class>/`). Run settings (rounds, local epochs, batch size, clients and GPU share per client) are in each app's `pyproject.toml`.
 
 ## Datasets
 
-### Audio Spectrogram Classification
-- **Size**: 18,200 samples
-- **Task**: Wildlife sound event detection
-- **Format**: Spectrogram images from audio recordings
-- **Split**: 60% train, 20% val, 20% test (overall)
+- **Camera traps:** [WCS Camera Traps](https://lila.science/datasets/wcscameratraps/) on LILA BC. Subsets were curated with the scripts in `essential_scripts/dataset_conv_scripts/`.
+- **Audio:** [FSC22](https://www.kaggle.com/datasets/irmiot22/fsc22-dataset), forest sound clips in 27 classes. Cleaned, augmented and converted to spectrograms.
 
-### Camera Trap Animal Identification  
-- **Size**: 50,000 images
-- **Task**: Multi-class species classification
-- **Format**: RGB images, preprocessed to 224×224
-- **Split**: 60% train, 20% val, 20% test (overall)
+The processed versions are not public. Contact me if you need them for research.
 
-## Team & Acknowledgments
+## Next steps
 
-**Team:**
-- **Project Lead**: Led technical implementation and team coordination
-- **Team Size**: 3 members
-- **Duration**: January 2025 - May 2025
-- **Institution**: Vellore Institute of Technology, Chennai
+The planned follow-up is a clean re-run of the audio experiment:
 
-**Infrastructure:**
-- NVIDIA DGX Server provided by Vellore Institute of Technology
-- Remote access enabled for distributed development
+- Split by original recording.
+- Fix each client's partition once.
+- Compare federated training against centralized and local-only baselines.
+- Use several seeds.
+- Log every configuration.
 
-**Acknowledgments:**
-- Flower framework for federated learning orchestration
-- TensorFlow and Keras teams
-- NVIDIA for GPU computing resources
-- VIT for computational infrastructure support
+## AI assistance
 
-## Code Structure
+I used AI assistants throughout this project, for learning the Flower and TensorFlow APIs, debugging and drafting code. The design, experiments and dataset work were done by our team. The December 2026 review, including the log analysis in [docs/LEDGER.md](docs/LEDGER.md) and this README, was done with help from Claude.
 
-### Core Files
+## Team and acknowledgments
 
-**`client.py`** - Client-side training logic
-- Implements `FlowerClient` extending `NumPyClient`
-- Handles local model training with callbacks
-- Manages model checkpointing and weight updates
-- Returns updated weights to server after training
+A three-person team at Vellore Institute of Technology, Chennai, January–May 2025. I led the technical implementation.
 
-**`server.py`** - Server-side orchestration
-- Defines FedAvg strategy with custom configurations
-- Implements tiered learning rate decay
-- Aggregates client weights and evaluates global model
-- Manages federated training rounds
-
-**`task.py`** - Data and model utilities
-- Loads pretrained model architecture and weights
-- Implements data partitioning with IID strategy
-- Preprocessing pipelines for vision and audio
-- TensorFlow dataset creation with caching/prefetching
-
-**`pyproject.toml`** - Configuration management
-- Defines federated learning parameters
-- Specifies dependencies and versions
-- Configures client resources (CPU, GPU allocation)
-
-## 🔧 Technical Details
-
-### Model Loading (task.py)
-```python
-# Load architecture from JSON
-with open("./models/model-mobilenetv3.json", "r") as json_file:
-    json_model = json_file.read()
-model = model_from_json(json_model)
-
-# Load pretrained weights
-model.load_weights("./models/model-mobilenetv3.h5")
-
-# Compile with optimizer
-model.compile(optimizer=Adam(lr=0.001), 
-              loss="sparse_categorical_crossentropy",
-              metrics=["accuracy"])
-```
-
-### Data Partitioning (task.py)
-```python
-# IID partitioning across clients
-partitioner = IidPartitioner(num_partitions=num_partitions)
-partition = partitioner.load_partition(partition_id)
-
-# Local 80-20 split
-partition_split = partition.train_test_split(test_size=0.25)
-```
-
-### FedAvg Aggregation (server.py)
-```python
-strategy = FedAvg(
-    fraction_fit=1.0,              # All clients participate
-    fraction_evaluate=1.0,
-    min_available_clients=2,
-    initial_parameters=parameters,
-    on_fit_config_fn=on_fit_config,           # LR decay
-    evaluate_fn=get_evaluate_fn(test_ds),     # Central evaluation
-    fit_metrics_aggregation_fn=fit_aggregation  # Aggregate training metrics
-)
-```
-
-## Performance Analysis
-
-### Why Audio Model Outperformed Vision Model
-
-**Audio Model Success (87.65%):**
-- Spectrograms may have more discriminative patterns
-- CNN architecture well-suited for time-frequency representations
-- Potentially more consistent preprocessing pipeline
-- Smaller, more focused feature space
-
-**Vision Model Challenges (69.92%):**
-- Complex visual variability (lighting, angles, occlusion)
-- MobileNetV3 may need fine-tuning for camera trap images
-- Preprocessing pipeline possibly suboptimal
-- Requires more sophisticated augmentation strategies
-
-### Training Dynamics
-
-Both models exhibited:
-- **Rapid early learning**: Steepest improvements in first 10 rounds
-- **Gradual refinement**: Slower progress in later rounds
-- **Aggregation fluctuations**: Temporary loss increases during weight averaging
-- **Resilient accuracy**: Maintained upward trend despite loss oscillations
-
-## Debugging & Monitoring
-
-### Tracking Training Progress
-
-The framework logs key metrics per round:
-- **Server logs**: Centralized accuracy, aggregated loss
-- **Client logs**: Local training/validation accuracy, best model checkpoints
-- **Saved models**: Per-client best models for each round
-
-### Common Issues
-
-**Memory errors**: Reduce batch size or number of concurrent clients
-**Slow convergence**: Adjust learning rate schedule or increase local epochs
-**High overfitting gap**: Consider non-IID partitioning or model regularization
-
-## Datasets
-
-Vision: https://lila.science/datasets/wcscameratraps/ (WCS CAMERA TRAPS - CONTAINS A LOT OF IMAGES FOR THE PURPOSES OF THE EXPERIMENT WE TOOK 62.5k images divided between 82 classes)
-Audio: https://www.kaggle.com/datasets/irmiot22/fsc22-dataset ( for the purposes of the experiment was cleaned, converted to spectrograms and augmented - 18.02K images)
-
-Modified and Cleaned datasets are private but if there is requirement do contact
+Thanks to VIT for access to the NVIDIA DGX server, to the [Flower](https://flower.ai/) team for the framework, and to the maintainers of the WCS Camera Traps and FSC22 datasets.
 
 ## License
 
-GNU General Public License v3.0
+GNU General Public License v3.0. See [LICENSE](LICENSE).
 
 ## Contact
 
-Email ID: girish.kulathumani@gmail.com
-
----
-
-**Note**: This repository represents a time-constrained exploration (Jan-May 2025) with promising initial results. The audio model demonstrates competitive performance (87.65%), while the vision model shows room for improvement (69.92%). The codebase is functional but would benefit from further experimentation with models, strategies, and preprocessing techniques before production deployment.
-
-**Research Contribution**: Demonstrates that federated aggregation can extract generalizable patterns from overfitted local models, achieving privacy-preserved learning for sensitive biodiversity data.
+<girish.kulathumani@gmail.com>
