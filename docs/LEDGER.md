@@ -25,12 +25,12 @@ Totals assume the 80/20 train/test split used by the dataset scripts.
 |---|---|---|---|---|
 | 3,763 | ~18.8k | Vision (probable) | 8 runs, 19–24 Mar | early camera-trap set (`dataset_flower`?) |
 | 1,215 | ~6,075 | Audio | 3 runs, 20–27 Mar | `specto_dataset`: 3 spectrograms per FSC22 clip |
-| 3,645 | ~18,225 | Audio | 1 run, 28 Mar | `specto_dataset_large`: 9 spectrograms per FSC22 clip |
+| 3,645 | 18,225 (verified) | Audio | 1 run, 28 Mar | `spectro_dataset_resized`, still on disk: 2,025 FSC22 clips × 9 spectrograms |
 | 2,769 | ~13.8k | Vision | 6 runs, 24–26 Mar | camera-trap set used for the README headline |
 | 9,960 | ~49.8k | Vision | 3 runs, 1–2 Apr | the "~50,000 images" set |
-| 13,500 | ~67.5k | Vision | 2 runs, 2 May | latest camera-trap set (`vision_final`?) |
+| 13,500 | 67,487 (verified) | Vision | 2 runs, 2 May | `vision_final`, still on disk: 53,987 train + 13,500 test, 82 classes |
 
-The two audio sizes are exact multiples of FSC22's 2,025 original clips (2,025 × 3 = 6,075 and 2,025 × 9 = 18,225, taking FSC22's size from its paper; worth confirming on the Kaggle page). That is strong evidence the audio sets contain several augmented spectrograms per original clip, made *before* the random train/test split.
+The two audio sizes are exact multiples of FSC22's 2,025 original clips (2,025 × 3 = 6,075 and 2,025 × 9 = 18,225). The 18,225 set survives and confirms this. Its filenames are `<fsc22class>_<clipid><suffix>.jpg`, and every one of the 2,025 clips has exactly 9 spectrograms: the original plus 8 speed/pitch variants (`faster`, `slower`, `higher`, `lower` and their four combinations). The augmentation was done *before* the random train/test split. The ~6,075 set and the ~13.8k vision set are no longer available, so their contents are inferred.
 
 ## Runs, grouped by phase
 
@@ -107,17 +107,20 @@ Five different initial models in four days: this was model iteration, not a cont
 - The logs fit this pattern. In every vision run the gap between client and test accuracy starts near zero and grows for 10–15 rounds before levelling off (`vsnf2`: +4.8 points at round 1, +21.4 at round 10, +23.9 at round 30).
 - The size of the gap (7 points audio, about 24 vision) should not be read as an "overfitting gap" or as evidence of regularization.
 
-**Audio test accuracy is probably inflated.**
+**Audio test accuracy is inflated (verified on the 18,225 set).**
 
 - [`directoryconvaudio.py`](../essential_scripts/dataset_conv_scripts/directoryconvaudio.py) shuffles individual spectrogram files and splits them 80/20.
-- If there are 3 spectrograms per original clip (see the dataset sizes above), most test spectrograms have a sibling of the same recording in training.
+- Checked on the surviving 18,225 set: the 3,645 test spectrograms come from 1,761 clips, and **all 1,761 also have spectrograms in train**. No test image comes from an unseen recording.
+- The ~6,075 set behind the 87.65% headline is gone, but it came from the same script with 3 spectrograms per clip, so most of its test images should also have a sibling in train.
 - The 87.65% therefore partly measures recognizing a known recording, not a new one.
 
-**Vision test accuracy may be inflated.**
+**Vision test accuracy is probably inflated (strong evidence on the 67.5k set).**
 
 - [`newnewcretdata.py`](../essential_scripts/dataset_conv_scripts/newnewcretdata.py) also splits images at random. Its MD5 check removes only exact duplicates.
-- Camera traps shoot bursts of near-identical frames from the same camera, so near-duplicates can land on both sides of the split.
-- The size of the effect is unknown.
+- Filenames in `vision_final` are flattened WCS paths (`animals/0000/0020.jpg` → `animals_0000_0020.jpg`). Consecutive numbers in the same class are very likely frames from the same camera burst.
+- Of the 13,500 test images, 61.6% have a same-class image with an adjacent number (±1) in train, and 82.6% within ±3.
+- This is a filename proxy. The WCS metadata (`seq_id`, `location`) would confirm it and allow a proper grouped split.
+- The ~13.8k set behind the 69.92% headline is gone, but it was built the same way.
 
 **Strategy comparisons are not conclusive.**
 

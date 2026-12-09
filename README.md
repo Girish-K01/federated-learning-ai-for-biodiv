@@ -2,7 +2,7 @@
 
 My undergraduate final-year project (B.Tech CSE, VIT Chennai, January–May 2025). It trains small wildlife classifiers with federated learning, using [Flower](https://github.com/adap/flower) and TensorFlow, on two kinds of data: camera-trap photos and spectrograms of forest sounds. All experiments ran as Flower simulations on an NVIDIA DGX server (8× Tesla V100-32GB) provided by VIT.
 
-> **Status, December 2026.** I reviewed this project after graduating and found that the original README overstated its results. This version replaces it with what the experiment logs actually support. It also lists the problems I found, including two forms of data leakage. The run-by-run reconstruction behind every number here is in [docs/LEDGER.md](docs/LEDGER.md).
+> **Status, December 2026.** I reviewed this project after graduating and found that the original README overstated its results. This version replaces it with what the experiment logs actually support. It also lists the problems I found, including data leakage in both the client metric and the test splits. The run-by-run reconstruction behind every number here is in [docs/LEDGER.md](docs/LEDGER.md).
 
 ## What the project does
 
@@ -37,14 +37,14 @@ All figures are the accuracy of the aggregated global model on the server's held
 
 | Data | Test set (total) | Strategy | Clients | Rounds | Accuracy | Log | Caveat |
 |---|---|---|---|---|---|---|---|
-| FSC22 audio spectrograms, 27 classes | 1,215 (~6.1k) | FedAvg | 3 | 20 | 87.65% | [`outputtestasnf1.log`](output_logs/outputtestasnf1.log) | Likely inflated: augmented copies of the same recording appear in both train and test |
-| FSC22 audio spectrograms, larger augmented set | 3,645 (~18.2k) | FedAvg, SqueezeNet model | 4 | 30 | 30.8% | [`squeezenetaudio1.log`](output_logs/squeezenetaudio1.log) | Different model from the run above |
-| Camera traps | 2,769 (~13.8k) | FedAvg | 3 | 30 | 69.92% | [`outputtestvsnf2.log`](output_logs/outputtestvsnf2.log) | Possible near-duplicate frames across the split |
+| FSC22 audio spectrograms, 27 classes | 1,215 (~6.1k) | FedAvg | 3 | 20 | 87.65% | [`outputtestasnf1.log`](output_logs/outputtestasnf1.log) | Inflated: augmented copies of the same recording appear in both train and test |
+| FSC22 audio spectrograms, larger augmented set | 3,645 (18,225) | FedAvg, SqueezeNet model | 4 | 30 | 30.8% | [`squeezenetaudio1.log`](output_logs/squeezenetaudio1.log) | Different model from the run above; same leak, verified on this dataset |
+| Camera traps | 2,769 (~13.8k) | FedAvg | 3 | 30 | 69.92% | [`outputtestvsnf2.log`](output_logs/outputtestvsnf2.log) | Probably inflated by burst frames on both sides of the split |
 | Camera traps (same data and start) | 2,769 (~13.8k) | "FedProx" | 3 | 30 | 70.53% | [`outputtestvsnfprox3.log`](output_logs/outputtestvsnfprox3.log) | Probably FedAvg in practice; single run |
 | Camera traps | 9,960 (~50k) | FedAvg | 6 | 40 | 56.2% | [`visionnewdataset3.log`](output_logs/visionnewdataset3.log) | |
-| Camera traps, final dataset version | 13,500 (~67.5k) | FedAvg | 4 | 8 | 60.1% | [`newvision.log`](output_logs/newvision.log) | Short run, never extended |
+| Camera traps, final dataset version | 13,500 (67,487) | FedAvg | 4 | 8 | 60.1% | [`newvision.log`](output_logs/newvision.log) | Short run, never extended; burst leak evident in this dataset |
 
-The larger camera-trap sets scored lower than the ~13.8k set. They are harder and closer to the real task, so their numbers are probably the more representative ones.
+The larger camera-trap sets scored lower than the ~13.8k set. They are harder and closer to the real task, so their numbers are probably the more representative ones, although they share the split problem in issue 3.
 
 ### Corrections to the previous README
 
@@ -61,8 +61,8 @@ The larger camera-trap sets scored lower than the ~13.8k set. They are harder an
 ## Known issues
 
 1. **The client-side accuracy metric leaks.** Each client re-splits its data into train and validation every round with no fixed seed, because Flower rebuilds clients each round and `train_test_split` is unseeded. Data that was validation in one round becomes training data in the next. The logs show the expected signature: client accuracy starts close to test accuracy and pulls ahead by 20+ points over 10–15 rounds.
-2. **The audio test split leaks.** [`directoryconvaudio.py`](essential_scripts/dataset_conv_scripts/directoryconvaudio.py) splits individual spectrograms at random. The datasets hold several augmented spectrograms per original FSC22 clip (3 per clip in the ~6.1k set, 9 in the ~18.2k set), so variants of the same recording land on both sides. The fix is to split by original clip ID.
-3. **The camera-trap test split may leak.** Images were split at random. Exact duplicates were removed, but camera traps capture bursts of near-identical frames, which can end up in both train and test. The fix is to split by sequence or camera location.
+2. **The audio test split leaks.** [`directoryconvaudio.py`](essential_scripts/dataset_conv_scripts/directoryconvaudio.py) splits individual spectrograms at random. The datasets hold several augmented spectrograms per original FSC22 clip (3 per clip in the ~6.1k set, 9 in the ~18.2k set), so variants of the same recording land on both sides. On the surviving 18.2k set I checked: every one of the 1,761 clips in the test split also has spectrograms in train. The fix is to split by original clip ID.
+3. **The camera-trap test split leaks, almost certainly.** Images were split at random. Exact duplicates were removed, but camera traps capture bursts of near-identical frames. In the surviving 67.5k set, 62% of test images have a same-class frame with the next or previous file number in train. That is a filename proxy for bursts; the WCS sequence metadata would confirm it. The fix is to split by sequence or camera location.
 4. **Configurations weren't recorded.** I changed models, strategies and hyperparameters in place between runs, and the logs don't store them. Strategy and model per run are inferred from git history and log names where possible. Every result is a single run with one seed.
 5. **No baselines.** There is no centralized-training baseline and no local-only baseline, so these results can't say how much federation costs or gains.
 6. **Unexplained divergence.** One audio run ([`sample3.log`](output_logs/sample3.log)) hit NaN loss for 21 rounds and then recovered, which plain weight averaging can't do. The cause is unknown.
