@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "fedproxapp"
 version = "1.0.0"
-description = ""
+description = "Unfinished: uses FedAvg despite the name; clients load audio spectrograms but the server evaluates on the vision set"
 license = "Apache-2.0"
 dependencies = [
     "flwr[simulation]>=1.15.2",

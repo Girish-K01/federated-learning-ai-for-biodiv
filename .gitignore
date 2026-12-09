@@ -21,3 +21,8 @@ vision_dataset_new.zip
 vision_final/
 archive.zip
 spectro_dataset_resized
+
+# Python / OS clutter
+__pycache__/
+*.py[cod]
+.DS_Store

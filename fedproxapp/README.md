@@ -1,32 +1,13 @@
-# fedproxapp: A Flower / TensorFlow app
+# fedproxapp (unfinished)
 
-## Install dependencies and project
+Despite the name, this app does **not** implement FedProx. It is a copy of `firstapp` with the following state:
 
-```bash
-pip install -e .
-```
+- `server_app.py` uses plain `FedAvg`.
+- `task.py` loads audio spectrograms (`specto_dataset`) for the clients, but `server_app.py` evaluates the global model on the camera-trap set (`vision_final`). Those two don't match, so it will not run meaningfully as it stands.
+- `task.py` loads `models/model-bwabs.json` / `.weights.h5`, which are not in this repository.
 
-## Run with the Simulation Engine
+Git history shows this server used `FedProx(proximal_mu=0.1)` from 26 March 2025 until 2 May 2025, when it was switched back to `FedAvg`. The same code survives in `essential_scripts/file_copies/fed_avg_server.py`, which uses FedProx despite its name.
 
-In the `fedproxapp` directory, use `flwr run` to run a local simulation:
+Flower's `FedProx` strategy only sends `proximal_mu` to the clients. The proximal term itself has to be added to each client's training loss, and no client code in this repository or its history does that. Without it, FedProx behaves the same as FedAvg. That is the likeliest reason the "FedProx" run (`output_logs/outputtestvsnfprox3.log`, 70.53%) is indistinguishable from the FedAvg run (69.92%).
 
-```bash
-flwr run .
-```
-
-Refer to the [How to Run Simulations](https://flower.ai/docs/framework/how-to-run-simulations.html) guide in the documentation for advice on how to optimize your simulations.
-
-## Run with the Deployment Engine
-
-Follow this [how-to guide](https://flower.ai/docs/framework/how-to-run-flower-with-deployment-engine.html) to run the same app in this example but with Flower's Deployment Engine. After that, you might be interested in setting up [secure TLS-enabled communications](https://flower.ai/docs/framework/how-to-enable-tls-connections.html) and [SuperNode authentication](https://flower.ai/docs/framework/how-to-authenticate-supernodes.html) in your federation.
-
-You can run Flower on Docker too! Check out the [Flower with Docker](https://flower.ai/docs/framework/docker/index.html) documentation.
-
-## Resources
-
-- Flower website: [flower.ai](https://flower.ai/)
-- Check the documentation: [flower.ai/docs](https://flower.ai/docs/)
-- Give Flower a ⭐️ on GitHub: [GitHub](https://github.com/adap/flower)
-- Join the Flower community!
-  - [Flower Slack](https://flower.ai/join-slack/)
-  - [Flower Discuss](https://discuss.flower.ai/)
+Kept for the record. See the main [README](../README.md).

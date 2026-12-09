@@ -1,4 +1,4 @@
-"""firstapp: A Flower / TensorFlow app."""
+"""visionapp: Flower client for the camera-trap experiments."""
 
 from flwr.client import NumPyClient, ClientApp
 from flwr.common import Context
@@ -33,7 +33,7 @@ class FlowerClient(NumPyClient):
         # Retrieve client id from config if available
         client_id = self.pid
         # Create a unique folder for this client if it doesn't exist
-        save_dir = os.path.join("./runtime_models/runtime_model_saves_audio/")
+        save_dir = os.path.join("./runtime_models/runtime_model_saves_vision/")
         model_filename = f'client_{client_id}_best_model{config["sr"]}.h5'
         os.makedirs(save_dir, exist_ok=True)
         final_path = os.path.join(save_dir, model_filename)

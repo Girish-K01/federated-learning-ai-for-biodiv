@@ -28,7 +28,6 @@ et_xmlfile==2.0.0
 exceptiongroup==1.2.2
 executing==2.2.0
 filelock==3.17.0
--e git+https://github.com/Girish-K01/new-flwr-complete.git@8fdc7b4b56077b797e6fbb6aaf1e82276d18e782#egg=firstapp&subdirectory=firstapp
 flatbuffers==25.2.10
 flwr==1.15.2
 flwr-datasets==0.5.0

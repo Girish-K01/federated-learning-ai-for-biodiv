@@ -1,4 +1,4 @@
-"""firstapp: A Flower / TensorFlow app."""
+"""visionapp: Flower server for the camera-trap experiments."""
 
 from typing import List, Tuple
 from flwr.common import Context, ndarrays_to_parameters, Metrics
