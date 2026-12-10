@@ -112,15 +112,22 @@ Before running, point the hard-coded `data_dir` paths in the app's `task.py` and
 
 The processed versions are not public. Contact me if you need them for research.
 
-## Next steps
+## Audio re-run (December 2026)
 
-The planned follow-up is a clean re-run of the audio experiment:
+I re-ran the audio experiment with a leak-free protocol in [`rerun/`](rerun/), in PyTorch with Flower 1.46. The split groups clips by source recording, client partitions are fixed, there are centralized and local-only baselines, 3 seeds per setup, and the hypotheses were written down before running ([`rerun/HYPOTHESES.md`](rerun/HYPOTHESES.md)).
 
-- Split by original recording.
-- Fix each client's partition once.
-- Compare federated training against centralized and local-only baselines.
-- Use several seeds.
-- Log every configuration.
+| Setup (ImageNet MobileNetV3-Small, 27 classes) | Test accuracy, mean ± std over 3 seeds |
+|---|---|
+| Centralized | 53.5 ± 4.2% |
+| FedAvg, 3 clients | 54.5 ± 0.6% |
+| Local-only (each client alone) | 46.3 ± 2.0% |
+| Centralized, but split by clip instead of source recording | 72.8 ± 2.2% |
+
+- The honest accuracy for this kind of model is about **54%**, not 87.65%.
+- FedAvg matched centralized training and beat training alone by about 8 points.
+- Letting clips cut from the same recording cross the split inflates accuracy by about 19 points. Leakage, not the choice of algorithm, was the largest effect in this project.
+
+Details, caveats and the next stage are in [`rerun/README.md`](rerun/README.md).
 
 ## AI assistance
 
