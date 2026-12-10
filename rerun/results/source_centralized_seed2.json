@@ -1,0 +1,218 @@
+{
+  "curve": [
+    {
+      "round": 0,
+      "test_acc_original": 0.014598540145985401,
+      "test_loss_original": 3.375290770890359,
+      "test_acc_all": 0.012435793457691267,
+      "val_acc_original": 0.025974025974025976,
+      "val_loss_original": 3.3670889453970507,
+      "val_acc_all": 0.025493025493025494
+    },
+    {
+      "round": 1,
+      "train_loss": 0.7653720234425334,
+      "train_seconds": 38.51815891265869
+    },
+    {
+      "round": 2,
+      "train_loss": 0.17540282169537266,
+      "train_seconds": 37.87335515022278,
+      "test_acc_original": 0.49391727493917276,
+      "test_loss_original": 3.6187456042807176,
+      "test_acc_all": 0.47364152473641524,
+      "val_acc_original": 0.5974025974025974,
+      "val_loss_original": 2.301767852915314,
+      "val_acc_all": 0.5545935545935546
+    },
+    {
+      "round": 3,
+      "train_loss": 0.09974023854255082,
+      "train_seconds": 37.83485436439514
+    },
+    {
+      "round": 4,
+      "train_loss": 0.07714852103605092,
+      "train_seconds": 37.7890088558197,
+      "test_acc_original": 0.49878345498783455,
+      "test_loss_original": 3.2007124035317824,
+      "test_acc_all": 0.5033792917004596,
+      "val_acc_original": 0.5887445887445888,
+      "val_loss_original": 2.1341795818114178,
+      "val_acc_all": 0.594035594035594
+    },
+    {
+      "round": 5,
+      "train_loss": 0.05350464484514822,
+      "train_seconds": 37.833667039871216
+    },
+    {
+      "round": 6,
+      "train_loss": 0.07943260264346866,
+      "train_seconds": 37.785638093948364,
+      "test_acc_original": 0.5401459854014599,
+      "test_loss_original": 3.6184658226885644,
+      "test_acc_all": 0.5182481751824818,
+      "val_acc_original": 0.6493506493506493,
+      "val_loss_original": 2.095695198356331,
+      "val_acc_all": 0.607984607984608
+    },
+    {
+      "round": 7,
+      "train_loss": 0.03574143635140343,
+      "train_seconds": 37.984755992889404
+    },
+    {
+      "round": 8,
+      "train_loss": 0.03439558736741725,
+      "train_seconds": 37.92047119140625,
+      "test_acc_original": 0.5255474452554745,
+      "test_loss_original": 3.226477852703011,
+      "test_acc_all": 0.5174371451743714,
+      "val_acc_original": 0.6190476190476191,
+      "val_loss_original": 2.4082538555194803,
+      "val_acc_all": 0.5906685906685907
+    },
+    {
+      "round": 9,
+      "train_loss": 0.0705008314102541,
+      "train_seconds": 37.9562873840332
+    },
+    {
+      "round": 10,
+      "train_loss": 0.03862538471766492,
+      "train_seconds": 37.864238023757935,
+      "test_acc_original": 0.5279805352798054,
+      "test_loss_original": 3.27168262787979,
+      "test_acc_all": 0.5204109218707759,
+      "val_acc_original": 0.6190476190476191,
+      "val_loss_original": 2.2911392806412336,
+      "val_acc_all": 0.6171236171236171
+    },
+    {
+      "round": 11,
+      "train_loss": 0.028741131242533146,
+      "train_seconds": 37.88009285926819
+    },
+    {
+      "round": 12,
+      "train_loss": 0.036853259915086874,
+      "train_seconds": 37.83346915245056,
+      "test_acc_original": 0.537712895377129,
+      "test_loss_original": 3.3734591964387546,
+      "test_acc_all": 0.5182481751824818,
+      "val_acc_original": 0.6536796536796536,
+      "val_loss_original": 2.150360900086242,
+      "val_acc_all": 0.6219336219336219
+    },
+    {
+      "round": 13,
+      "train_loss": 0.03369484946824643,
+      "train_seconds": 37.849510192871094
+    },
+    {
+      "round": 14,
+      "train_loss": 0.02404354725503233,
+      "train_seconds": 37.70095682144165,
+      "test_acc_original": 0.5304136253041363,
+      "test_loss_original": 3.0149532420211753,
+      "test_acc_all": 0.5320356853203568,
+      "val_acc_original": 0.6190476190476191,
+      "val_loss_original": 2.4045193494656387,
+      "val_acc_all": 0.6113516113516113
+    },
+    {
+      "round": 15,
+      "train_loss": 0.06006138126857503,
+      "train_seconds": 37.86013913154602
+    },
+    {
+      "round": 16,
+      "train_loss": 0.034613855251531524,
+      "train_seconds": 37.806248903274536,
+      "test_acc_original": 0.5231143552311436,
+      "test_loss_original": 3.780496787560827,
+      "test_acc_all": 0.5174371451743714,
+      "val_acc_original": 0.658008658008658,
+      "val_loss_original": 2.668258865158279,
+      "val_acc_all": 0.6281866281866282
+    },
+    {
+      "round": 17,
+      "train_loss": 0.026476008365173324,
+      "train_seconds": 37.74643301963806
+    },
+    {
+      "round": 18,
+      "train_loss": 0.03397425155551848,
+      "train_seconds": 37.76330614089966,
+      "test_acc_original": 0.5304136253041363,
+      "test_loss_original": 4.597956228140207,
+      "test_acc_all": 0.5009462016761287,
+      "val_acc_original": 0.6103896103896104,
+      "val_loss_original": 3.111536859949946,
+      "val_acc_all": 0.582010582010582
+    },
+    {
+      "round": 19,
+      "train_loss": 0.054281475891130866,
+      "train_seconds": 37.843316078186035
+    },
+    {
+      "round": 20,
+      "train_loss": 0.021775439963835033,
+      "train_seconds": 37.75039601325989,
+      "test_acc_original": 0.5085158150851582,
+      "test_loss_original": 3.9240782057861923,
+      "test_acc_all": 0.5050013517166801,
+      "val_acc_original": 0.6233766233766234,
+      "val_loss_original": 2.859133765811012,
+      "val_acc_all": 0.6118326118326118
+    }
+  ],
+  "final": {
+    "round": 20,
+    "train_loss": 0.021775439963835033,
+    "train_seconds": 37.75039601325989,
+    "test_acc_original": 0.5085158150851582,
+    "test_loss_original": 3.9240782057861923,
+    "test_acc_all": 0.5050013517166801,
+    "val_acc_original": 0.6233766233766234,
+    "val_loss_original": 2.859133765811012,
+    "val_acc_all": 0.6118326118326118
+  },
+  "setup": "centralized",
+  "config": {
+    "setup": "centralized",
+    "split": "source",
+    "seed": 2,
+    "rounds": 20,
+    "local_epochs": 1,
+    "lr": 0.001,
+    "batch_size": 64,
+    "eval_every": 2,
+    "max_batches": null
+  },
+  "split": {
+    "group": "source",
+    "seed": 0,
+    "num_clients": 3,
+    "num_classes": 27,
+    "audit": {
+      "test_sources_also_in_train": 0,
+      "test_clips_with_a_train_sibling": 0,
+      "test_class_counts_min_max": [
+        14,
+        20
+      ]
+    }
+  },
+  "wall_seconds": 806.4583342075348,
+  "env": {
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "flwr": "1.46.0",
+    "device": "mps",
+    "machine": "macOS-27.2.1-arm64-arm-64bit"
+  }
+}
