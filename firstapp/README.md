@@ -1,32 +1,13 @@
-# firstapp: A Flower / TensorFlow app
+# firstapp
 
-## Install dependencies and project
+The first Flower app in this project, later used as the template for the others. It trains the MobileNetV3-based camera-trap classifier in `models/model-mobilenetv3.*` with FedAvg and evaluates the aggregated model on the server after every round.
 
-```bash
-pip install -e .
-```
-
-## Run with the Simulation Engine
-
-In the `firstapp` directory, use `flwr run` to run a local simulation:
+Its current code points at the latest camera-trap set (`vision_final`) and uses plain resize-and-normalize preprocessing. `visionapp` is the same app with OpenCV preprocessing added.
 
 ```bash
-flwr run .
+# from the repository root, so ./models/ resolves
+flwr run firstapp                    # default federation: gpu-simulation (1 GPU per client)
+flwr run firstapp local-simulation   # CPU, 3 clients
 ```
 
-Refer to the [How to Run Simulations](https://flower.ai/docs/framework/how-to-run-simulations.html) guide in the documentation for advice on how to optimize your simulations.
-
-## Run with the Deployment Engine
-
-Follow this [how-to guide](https://flower.ai/docs/framework/how-to-run-flower-with-deployment-engine.html) to run the same app in this example but with Flower's Deployment Engine. After that, you might be interested in setting up [secure TLS-enabled communications](https://flower.ai/docs/framework/how-to-enable-tls-connections.html) and [SuperNode authentication](https://flower.ai/docs/framework/how-to-authenticate-supernodes.html) in your federation.
-
-You can run Flower on Docker too! Check out the [Flower with Docker](https://flower.ai/docs/framework/docker/index.html) documentation.
-
-## Resources
-
-- Flower website: [flower.ai](https://flower.ai/)
-- Check the documentation: [flower.ai/docs](https://flower.ai/docs/)
-- Give Flower a ⭐️ on GitHub: [GitHub](https://github.com/adap/flower)
-- Join the Flower community!
-  - [Flower Slack](https://flower.ai/join-slack/)
-  - [Flower Discuss](https://discuss.flower.ai/)
+The dataset path is hard-coded in `firstapp/task.py` and `firstapp/server_app.py` (`/workspace/axolotl/flowerproject/...` on the original DGX). See the main [README](../README.md) for the caveats that apply to all three apps.

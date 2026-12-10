@@ -1,32 +1,16 @@
-# visionapp: A Flower / TensorFlow app
+# visionapp
 
-## Install dependencies and project
+The camera-trap app in its final state (May 2025). It is `firstapp` plus OpenCV preprocessing meant to help with night-time infrared images: CLAHE contrast equalization and non-local-means denoising, applied per image before MobileNetV3 normalization (`preprocess_camera_trap_image` in `visionapp/task.py`).
 
-```bash
-pip install -e .
-```
-
-## Run with the Simulation Engine
-
-In the `visionapp` directory, use `flwr run` to run a local simulation:
+- Model: `models/model-mobilenetv3.*`, 82 output classes
+- Strategy: FedAvg, all clients every round, server-side evaluation of the aggregated model each round
+- Learning rate: 0.001 for rounds 1–9, 0.0005 for rounds 10–19, 0.00025 from round 20
+- Client checkpoints: `./runtime_models/runtime_model_saves_vision/`
 
 ```bash
-flwr run .
+# from the repository root, so ./models/ resolves
+flwr run visionapp                    # default federation: gpu-simulation, 5 clients
+flwr run visionapp local-simulation   # CPU, 3 clients
 ```
 
-Refer to the [How to Run Simulations](https://flower.ai/docs/framework/how-to-run-simulations.html) guide in the documentation for advice on how to optimize your simulations.
-
-## Run with the Deployment Engine
-
-Follow this [how-to guide](https://flower.ai/docs/framework/how-to-run-flower-with-deployment-engine.html) to run the same app in this example but with Flower's Deployment Engine. After that, you might be interested in setting up [secure TLS-enabled communications](https://flower.ai/docs/framework/how-to-enable-tls-connections.html) and [SuperNode authentication](https://flower.ai/docs/framework/how-to-authenticate-supernodes.html) in your federation.
-
-You can run Flower on Docker too! Check out the [Flower with Docker](https://flower.ai/docs/framework/docker/index.html) documentation.
-
-## Resources
-
-- Flower website: [flower.ai](https://flower.ai/)
-- Check the documentation: [flower.ai/docs](https://flower.ai/docs/)
-- Give Flower a ⭐️ on GitHub: [GitHub](https://github.com/adap/flower)
-- Join the Flower community!
-  - [Flower Slack](https://flower.ai/join-slack/)
-  - [Flower Discuss](https://discuss.flower.ai/)
+The denoising step runs through `tf.py_function` and is slow, and the client rebuilds its dataset every round. The dataset path is hard-coded in `visionapp/task.py` and `visionapp/server_app.py`. See the main [README](../README.md) for known issues, in particular how the client-side "accuracy" metric is computed.
